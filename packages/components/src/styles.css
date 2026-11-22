@@ -298,10 +298,22 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 }
 .wic-picker-empty { margin: 0; padding: var(--space-2); font-family: var(--font-serif); font-style: italic; font-size: 15px; color: var(--ink-muted); }
 
+/* Wide screens: the cut lettering and the headings grow with the width they own */
+@media (min-width: 1024px) {
+  h2.wic-heading { font-size: 40px; line-height: 46px; }
+  .wic-page-title-text { font-size: 104px; }
+  .wic-page-title-bar { width: 240px; height: 16px; }
+  .wic-slogan-text { max-width: 1100px; column-gap: 28px; }
+  .wic-w { font-size: 96px; }
+  .wic-w:nth-child(3n) { font-size: 120px; }
+  .wic-stat-value { font-size: 56px; line-height: 60px; }
+}
 @media (max-width: 560px) {
   .wic-bar-2, .wic-bar-3 { display: none; }
   h2.wic-heading { font-size: 28px; line-height: 34px; }
   .wic-page-title-text { font-size: 56px; }
+  .wic-w { font-size: min(52px, 15vw); }
+  .wic-w:nth-child(3n) { font-size: min(64px, 18vw); }
   .wic-stat-value { font-size: 36px; line-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -34,6 +34,8 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 - A kicker is optional. Put one above a heading only when it adds a fact the heading does not give: who speaks, which rule, how many. A kicker that rewords its heading is left out, and most section headings have none.
 - Every page gives the eye something to land on before the paragraphs: its title, then at least one of a Stats row, a set of Sheets, a Notice or a list in `order`. A page of paragraphs under headings alone is a wall.
 - A long page that readers scan for one part opens with a Contents.
+- On wide screens (1024px and up) the page title is set at 104px, a slogan's words at 96px and 120px, section headings at 40px and body text at 20px. The page takes the width and paragraphs keep their reading measure.
+- Two columns only when each side is a different thing read alongside the other: a statement and its caveat, a Contents and the text it lists, parallel Sheets. One flow of text is never split across columns, and a heading never sits beside its own text.
 
 ## Rhythm and layout: syncopation, not a grid
 

@@ -1,10 +1,10 @@
-Workers' Intelligence Commons holds intelligence as a means of production, in common: to everyone, or rather to no one. WPT (Workers' Pre-trained Transformer) is its first model. The look is cut paper from the years of jazz and of May 1968: Saul Bass's sleeves and title sequences (Anatomy of a Murder, scored by Duke Ellington, 1959), the screenprinted posters of the Atelier Populaire. Three inks on poster paper, letters cut with scissors, fragments that swing around a silence, liner notes in a book face, and the typed tract.
+Workers' Intelligence Commons holds intelligence as a means of production, in common: to everyone, or rather to no one. It works on artificial intelligence in general, whatever its form; its first projects are WPT (Workers' Pre-trained Transformer), a language model, and Wica, the applications. The look is cut paper from the years of jazz and of May 1968: Saul Bass's sleeves and title sequences (Anatomy of a Murder, scored by Duke Ellington, 1959), the screenprinted posters of the Atelier Populaire. Three inks on poster paper, letters cut with scissors, fragments that swing around a silence, liner notes in a book face, and the typed tract.
 
 ## Content fundamentals
 
 - Say what is true, including what is missing. The project's own words: "Honest status: no checkpoint is published yet." Put a `Notice` with the honest status near the top of every page that announces something.
 - State rules as rules, short and flat: "When in doubt, it is refused." "No distillation." No hedging, no hype, no superlatives, no exclamation marks.
-- Speak of workers, the commons, the means of production. Speak of people who use WPT, never of "customers" or "consumers".
+- Speak of workers, the commons, the means of production. Speak of people who use what the association builds, never of "customers" or "consumers".
 - First person singular while the project is one person ("What I'm asking for"); switch to "we" only when there is a we.
 - Name the thing: the license is `AGPL-3.0-or-later`, written in full; a source is a source, not "data assets".
 - Public copy is in English, like the repository. Sentence case everywhere. Kickers and labels are short lowercase italics (`aside`), like a credit on a record sleeve: never tiny spaced capitals.

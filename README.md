@@ -23,10 +23,17 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 
 - Readability comes before swing. Whatever someone must read to understand or act (headings, buttons, badges, labels, paragraphs) is set in a plain, steady face, level on its line. The funk lives in shapes, colour and one big slogan, never in the text people read.
 - Gothic: Libre Franklin, extra bold and bold, the American gothic of 1960s posters and title credits, for `heading`, `title` and `cue` (buttons, badges, tape).
-- Cut lettering: Barriecito, letters that look cut from paper, only for `poster` and `headline`: the one slogan at the top of a page and the name on a cover, always 56px or larger, always with the plain text available (the Slogan component sets an `aria-label`).
+- Cut lettering: Barriecito, letters that look cut from paper, only for `poster` and `headline`: the one title at the top of a page (a Slogan or a PageTitle) and the name on a cover, always 56px or larger, always with the plain text available (the Slogan component sets an `aria-label`).
 - Liner notes: Libre Caslon Text for reading (`lead`, `body` at 18px, `small` for footers only) and its italic for short labels (`aside`, a few words at most, never a full sentence).
 - Ledger: Courier Prime for values only (`ledger`: licenses, checksums, revisions, paths), never for paragraphs.
 - All four are OFL-licensed and ship as files under `packages/tokens/fonts/`; no font service is needed.
+
+## Hierarchy: where the eye lands
+
+- A page has three levels of heading and they never look alike: the page's title (`h1`, a Slogan or a PageTitle in cut lettering, 56px and up), section headings (`h2`, `heading`, 32px) and parts of a section (`h3`, `title`, 24px). Body text is 18px.
+- A kicker is optional. Put one above a heading only when it adds a fact the heading does not give: who speaks, which rule, how many. A kicker that rewords its heading is left out, and most section headings have none.
+- Every page gives the eye something to land on before the paragraphs: its title, then at least one of a Stats row, a set of Sheets, a Notice or a list in `order`. A page of paragraphs under headings alone is a wall.
+- A long page that readers scan for one part opens with a Contents.
 
 ## Rhythm and layout: syncopation, not a grid
 
@@ -76,7 +83,7 @@ The repository is a Bun workspace. `bun install` at the root installs it, `bun r
   - `fonts/` holds the four families, each with its OFL-1.1 license.
   - `logos/` holds the WPT, WIC and hub monograms: normal, reverse for dark grounds, and single red.
 - `packages/components` (`@workers-intelligence-commons/components`): React 19 components, each described in a guideline file beside the package manifest.
-  - For pages: `Button`, `ButtonLink`, `Badge`, `Slogan`, `Notice`, `SourceCard`, `Sheet`, `Poster`, `Dialog`, `SectionHeading` and `Mark`.
+  - For pages: `Button`, `ButtonLink`, `Badge`, `Slogan`, `PageTitle`, `SectionHeading`, `Notice`, `Stats`, `Contents`, `SourceCard`, `Sheet`, `Poster`, `Dialog` and `Mark`.
   - For forms: `TextInput`, `TextArea`, `Select`, `Picker`, `Checkbox` and `Switch`, and for credentials `AccountField`, `CurrentPasswordField`, `NewPasswordField` and `SecretField`.
   - For conversations with a model: `MessageList`, `Message`, `Composer`, `ConversationList`, `ConversationItem`, `BranchSwitcher`, `ToolCall`, `Question`, `Status` and `Skeleton`.
   - The package exports the components as ES modules with their types, and `styles.css` for their styles.

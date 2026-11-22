@@ -64,9 +64,33 @@
 .wic-sheet-title { margin: 0 0 var(--space-3); font-family: var(--font-gothic); font-weight: 800; font-size: 24px; line-height: 30px; }
 
 /* SectionHeading: a gothic heading under its italic credit */
-.wic-heading { margin: 0 0 var(--space-4); font-family: var(--font-gothic); font-weight: 800; font-size: 40px; line-height: 44px; letter-spacing: -0.01em; text-wrap: balance; }
+.wic-heading { margin: 0 0 var(--space-3); font-family: var(--font-gothic); font-weight: 800; font-size: 32px; line-height: 38px; letter-spacing: -0.01em; text-wrap: balance; }
 h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
-.wic-heading-kicker { display: block; margin-bottom: var(--space-2); font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: 17px; line-height: 24px; letter-spacing: 0; color: var(--ink-muted); }
+.wic-heading-kicker { display: block; margin-bottom: var(--space-1); font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: 17px; line-height: 24px; letter-spacing: 0; color: var(--ink-muted); }
+
+/* PageTitle: the page's name cut from paper, one per page, larger than every section heading */
+.wic-page-title { position: relative; padding: var(--space-4) 0 var(--space-6); margin-bottom: var(--space-6); }
+.wic-page-title-text { position: relative; z-index: 1; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 72px; line-height: .95; color: var(--ink); text-wrap: balance; }
+.wic-page-title-kicker { display: block; margin-bottom: var(--space-3); font-family: var(--font-serif); font-style: italic; font-size: 18px; line-height: 24px; color: var(--ink-muted); }
+.wic-page-title-bar { left: 0; bottom: 0; width: 140px; height: 12px; background: var(--red); transform: rotate(-1.5deg); }
+
+/* Stats: a few figures read first */
+.wic-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-6); margin: 0; }
+.wic-stat { display: flex; flex-direction: column-reverse; gap: var(--space-1); border-top: 4px solid var(--ink); padding-top: var(--space-3); min-width: 0; }
+.wic-stat:nth-child(3n+2) { border-top-color: var(--red); }
+.wic-stat:nth-child(3n) { border-top-color: var(--ochre); }
+.wic-stat-value { margin: 0; font-family: var(--font-gothic); font-weight: 800; font-size: 44px; line-height: 48px; letter-spacing: -0.01em; color: var(--ink); overflow-wrap: anywhere; }
+.wic-stat-label { font-family: var(--font-serif); font-size: 17px; line-height: 24px; color: var(--ink-muted); }
+
+/* Contents: the parts of a long page */
+.wic-contents { border-left: 4px solid var(--ochre); padding: var(--space-1) 0 var(--space-1) var(--space-4); }
+.wic-contents-title { display: block; margin-bottom: var(--space-2); font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 24px; color: var(--ink-muted); }
+.wic-contents ol { list-style: none; margin: 0; padding: 0; }
+.wic-contents ol ol { padding-left: var(--space-4); margin-bottom: var(--space-2); }
+.wic-contents a { display: inline-block; padding: 2px 0; font-family: var(--font-gothic); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--ink); text-decoration: none; }
+.wic-contents ol ol a { font-family: var(--font-serif); font-weight: 400; font-size: 16px; }
+.wic-contents a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.wic-contents a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Mark: the monograms, in the inks of the current theme */
 .wic-mark { display: block; width: auto; }
@@ -276,7 +300,9 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 
 @media (max-width: 560px) {
   .wic-bar-2, .wic-bar-3 { display: none; }
-  h2.wic-heading { font-size: 32px; line-height: 36px; }
+  h2.wic-heading { font-size: 28px; line-height: 34px; }
+  .wic-page-title-text { font-size: 56px; }
+  .wic-stat-value { font-size: 36px; line-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .wic-btn, .wic-source, .wic-dialog, .wic-dialog::backdrop, .wic-picker-panel, .wic-switch-track, .wic-switch-track::before, .wic-message-details, .wic-tool::details-content { transition: none; }

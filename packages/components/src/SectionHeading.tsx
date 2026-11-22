@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export interface SectionHeadingProps {
-  kicker: string;
+  kicker?: string;
   level?: 2 | 3;
   children: ReactNode;
 }
@@ -10,7 +10,7 @@ export function SectionHeading({ kicker, level = 2, children }: SectionHeadingPr
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <Heading className="wic-heading">
-      <span className="wic-heading-kicker">{kicker}</span>
+      {kicker && <span className="wic-heading-kicker">{kicker}</span>}
       {children}
     </Heading>
   );

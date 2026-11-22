@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AccountField, Badge, BranchSwitcher, ButtonLink, Checkbox, CurrentPasswordField, Dialog, groupOptions, NewPasswordField, SecretField, ConversationItem, Mark, Message, Notice, Question, SectionHeading, Slogan, SourceCard, Status, TextInput, ToolCall } from "./index.ts";
+import { AccountField, Badge, BranchSwitcher, ButtonLink, Checkbox, CurrentPasswordField, Dialog, groupOptions, NewPasswordField, SecretField, ConversationItem, Mark, Message, Notice, PageTitle, Question, SectionHeading, Slogan, Stats, Contents, SourceCard, Status, TextInput, ToolCall } from "./index.ts";
 
 const html = (node: React.ReactNode) => renderToStaticMarkup(node);
 
@@ -237,5 +237,41 @@ describe("Dialog", () => {
     );
     const id = /aria-labelledby="([^"]+)"/.exec(out)?.[1];
     expect(out).toContain(`<h2 id="${id}" class="wic-dialog-title">Settings</h2>`);
+  });
+});
+
+describe("SectionHeading", () => {
+  test("leaves the kicker out when none is given", () => {
+    expect(html(<SectionHeading>Ways to give</SectionHeading>)).toBe('<h2 class="wic-heading">Ways to give</h2>');
+  });
+
+  test("reads the kicker as part of the heading when given", () => {
+    expect(html(<SectionHeading kicker="three ways" level={3}>Ways to give</SectionHeading>)).toBe('<h3 class="wic-heading"><span class="wic-heading-kicker">three ways</span>Ways to give</h3>');
+  });
+});
+
+describe("PageTitle", () => {
+  test("is the page's only h1, with its bar hidden from screen readers", () => {
+    const out = html(<PageTitle kicker="who decides">Governance</PageTitle>);
+    expect(out.match(/<h1/g)).toHaveLength(1);
+    expect(out).toContain('<h1 class="wic-page-title-text"><span class="wic-page-title-kicker">who decides</span>Governance</h1>');
+    expect(out).toContain('aria-hidden="true"');
+  });
+});
+
+describe("Stats", () => {
+  test("pairs each figure with its label, label first for screen readers", () => {
+    const out = html(<Stats label="Money" items={[{ value: "0 €", label: "received" }, { value: "none", label: "gifts in kind" }]} />);
+    expect(out).toContain('<dl class="wic-stats" aria-label="Money">');
+    expect(out).toContain('<dt class="wic-stat-label">received</dt><dd class="wic-stat-value">0 €</dd>');
+    expect(out.match(/<dt/g)).toHaveLength(2);
+  });
+});
+
+describe("Contents", () => {
+  test("nests one level of sub-parts under their part", () => {
+    const out = html(<Contents title="on this page" items={[{ href: "#a", label: "Part A", items: [{ href: "#a1", label: "Article 1" }] }]} />);
+    expect(out).toContain('<nav class="wic-contents" aria-label="on this page">');
+    expect(out).toContain('<li><a href="#a">Part A</a><ol><li><a href="#a1">Article 1</a></li></ol></li>');
   });
 });

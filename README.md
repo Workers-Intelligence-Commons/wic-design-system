@@ -65,7 +65,7 @@ The monograms share one construction, cut from paper: the W of the workers, in i
 
 - `wpt-mark.svg`: WPT. The W rises into the stem of the P; the P's top runs on as the bar of the T.
 - `wic-mark.svg`: Workers' Intelligence Commons. The W rises into the I, then the C.
-- `hub-mark.svg`: the WIC hub, the commons' chat application. The W rises into the first stem of the H.
+- `wica-mark.svg`: Wica, the commons' app. The W's last stroke is also the first leg of the A, so the two letters share one piece.
 - `-reverse` files are for dark grounds (paper W, light red); `-red` files are single-ink, for one-colour printing.
 - Keep clear space of half the mark's height; minimum 24px tall; never redraw or straighten the pieces.
 - On screen, the `Mark` component draws every monogram from these files in the inks of the current theme.
@@ -83,7 +83,7 @@ The repository is a Bun workspace. `bun install` at the root installs it, `bun r
   - `tokens.json` holds every token: colours in both themes, spacing, radius, tilt, shadow, motion, fonts and text styles, each with its usage.
   - `tokens.css` is built from `tokens.json`. It sets every token as a CSS variable, loads the fonts, switches to the dark theme with the system setting or `data-theme="dark"` on the root element, and gives one class per text style.
   - `fonts/` holds the four families, each with its OFL-1.1 license.
-  - `logos/` holds the WPT, WIC and hub monograms: normal, reverse for dark grounds, and single red.
+  - `logos/` holds the WPT, WIC and Wica monograms: normal, reverse for dark grounds, and single red.
 - `packages/components` (`@workers-intelligence-commons/components`): React 19 components, each described in a guideline file beside the package manifest.
   - For pages: `Button`, `ButtonLink`, `Badge`, `Slogan`, `PageTitle`, `SectionHeading`, `Notice`, `Stats`, `Contents`, `SourceCard`, `Sheet`, `Poster`, `Dialog` and `Mark`.
   - For forms: `TextInput`, `TextArea`, `Select`, `Picker`, `Checkbox` and `Switch`, and for credentials `AccountField`, `CurrentPasswordField`, `NewPasswordField` and `SecretField`.

@@ -1,7 +1,7 @@
 import { MARKS } from "./marks.generated.ts";
 
 export interface MarkProps {
-  name: "wpt" | "wic" | "hub";
+  name: "wpt" | "wic" | "wica";
   tone?: "two-ink" | "red";
   height?: number;
   label?: string;

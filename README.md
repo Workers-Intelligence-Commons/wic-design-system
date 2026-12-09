@@ -51,6 +51,11 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 - Keyboard focus: a solid 3px `ink` outline, 3px off the element, over 3:1 on every surface in both themes.
 - Hover: buttons and source cards lift by 2px and cast `shadow-misprint`. A quiet button only lifts: it has no sheet, and a shadow on bare letters would hurt reading. Disabled: `ink-muted`, struck through.
 
+## Shown or hidden, passing or blocking
+
+- What is useful only sometimes is an icon alone: statistics, reasoning, identifiers, advanced settings. Its details open on hover, focus or click, and whatever a hover shows is also reachable by tap and by keyboard. What is useful on most visits is shown.
+- Passing messages are toasts: a confirmation, an error that fixes itself, a notice. A blocking message, one the reader must act on to go on, stays on screen where they act.
+
 ## Motion: pasted, then lifted
 
 - Things are pasted onto the page. A scrap arrives tilted by `tilt-1` at most, overshoots a hair along `ease-paste` and settles flat; text is never read mid-motion beyond that tilt.
@@ -72,7 +77,8 @@ The monograms share one construction, cut from paper: the W of the workers, in i
 
 ## Iconography
 
-- No icon set. Status uses the glyphs `■ ✕ ○`. If icons are ever needed, cut them like the marks: solid paper silhouettes (a hand, a factory roof, a disc), one ink, no outlines.
+- Icons come from the organisation's [wic-icons](https://github.com/Workers-Intelligence-Commons/wic-icons) repository, recut as cut paper in one ink, like the marks: solid paper silhouettes (a hand, a factory roof, a disc), no outlines.
+- Status uses the glyphs `■ ✕ ○`.
 - The references are workers, their work and their music, not a party: prefer the hand, the factory and the cut bar over the hammer and sickle.
 
 ## Packages

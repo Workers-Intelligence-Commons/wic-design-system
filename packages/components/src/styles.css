@@ -25,12 +25,12 @@
 .wic-badge-license { font-family: var(--font-typewriter); font-weight: 400; font-size: 15px; background: transparent; clip-path: none; transform: none; padding: 0; border-bottom: 1px solid var(--line-strong); }
 
 /* Slogan: words that swing around a silence, with cut bars */
-.wic-slogan { position: relative; padding: var(--space-6) 0 var(--space-8) var(--space-4); min-height: 120px; }
+.wic-slogan { container-type: inline-size; position: relative; padding: var(--space-6) 0 var(--space-8) var(--space-4); min-height: 120px; }
 .wic-slogan-kicker { display: block; font-family: var(--font-serif); font-style: italic; font-size: 18px; line-height: 24px; color: var(--ink-muted); margin: 0 0 var(--space-3) var(--space-12); }
 .wic-slogan-text { position: relative; z-index: 1; margin: 0; font-family: var(--font-display); font-weight: 400; color: var(--red); line-height: .9; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 18px; max-width: 640px; font-size: 64px; }
 .wic-slogan-ink .wic-slogan-text { color: var(--ink); }
-.wic-w { display: inline-block; font-size: 64px; }
-.wic-w:nth-child(3n) { font-size: 80px; }
+.wic-w { display: inline-block; font-size: min(64px, calc(100cqi / var(--wic-word, 0.5))); }
+.wic-w:nth-child(3n) { font-size: min(80px, calc(100cqi / var(--wic-word, 0.5))); }
 .wic-w:nth-child(4n) { color: var(--ink); }
 .wic-slogan-ink .wic-w:nth-child(4n) { color: var(--red); }
 .wic-bar { position: absolute; display: block; pointer-events: none; clip-path: polygon(0 18%, 100% 0, 99% 82%, 1% 100%); }
@@ -69,8 +69,8 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-heading-kicker { display: block; margin-bottom: var(--space-1); font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: 17px; line-height: 24px; letter-spacing: 0; color: var(--ink-muted); }
 
 /* PageTitle: the page's name cut from paper, one per page, larger than every section heading */
-.wic-page-title { position: relative; padding: var(--space-4) 0 var(--space-6); margin-bottom: var(--space-6); }
-.wic-page-title-text { position: relative; z-index: 1; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 72px; line-height: .95; color: var(--ink); text-wrap: balance; }
+.wic-page-title { container-type: inline-size; position: relative; padding: var(--space-4) 0 var(--space-6); margin-bottom: var(--space-6); }
+.wic-page-title-text { position: relative; z-index: 1; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: min(72px, calc(100cqi / var(--wic-word, 0.5))); line-height: .95; color: var(--ink); text-wrap: balance; }
 .wic-page-title-kicker { display: block; margin-bottom: var(--space-3); font-family: var(--font-serif); font-style: italic; font-size: 18px; line-height: 24px; color: var(--ink-muted); }
 .wic-page-title-bar { left: 0; bottom: 0; width: 140px; height: 12px; background: var(--red); transform: rotate(-1.5deg); }
 
@@ -335,19 +335,19 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 /* Wide screens: the cut lettering and the headings grow with the width they own */
 @media (min-width: 1024px) {
   h2.wic-heading { font-size: 40px; line-height: 46px; }
-  .wic-page-title-text { font-size: 104px; }
+  .wic-page-title-text { font-size: min(104px, calc(100cqi / var(--wic-word, 0.5))); }
   .wic-page-title-bar { width: 240px; height: 16px; }
   .wic-slogan-text { max-width: 1100px; column-gap: 28px; }
-  .wic-w { font-size: 96px; }
-  .wic-w:nth-child(3n) { font-size: 120px; }
+  .wic-w { font-size: min(96px, calc(100cqi / var(--wic-word, 0.5))); }
+  .wic-w:nth-child(3n) { font-size: min(120px, calc(100cqi / var(--wic-word, 0.5))); }
   .wic-stat-value { font-size: 56px; line-height: 60px; }
 }
 @media (max-width: 560px) {
   .wic-bar-2, .wic-bar-3 { display: none; }
   h2.wic-heading { font-size: 28px; line-height: 34px; }
-  .wic-page-title-text { font-size: 56px; }
-  .wic-w { font-size: min(52px, 15vw); }
-  .wic-w:nth-child(3n) { font-size: min(64px, 18vw); }
+  .wic-page-title-text { font-size: min(56px, calc(100cqi / var(--wic-word, 0.5))); }
+  .wic-w { font-size: min(56px, calc(100cqi / var(--wic-word, 0.5))); }
+  .wic-w:nth-child(3n) { font-size: min(64px, calc(100cqi / var(--wic-word, 0.5))); }
   .wic-stat-value { font-size: 36px; line-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {

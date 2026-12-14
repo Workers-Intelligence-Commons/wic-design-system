@@ -2,7 +2,7 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 
 ## Content fundamentals
 
-- Say what is true, including what is missing. The project's own words: "Honest status: no checkpoint is published yet." Put a `Notice` with the honest status near the top of every page that announces something.
+- Say what is true, including what is missing. The project's own words: "Honest status: no checkpoint is published yet."
 - State rules as rules, short and flat: "When in doubt, it is refused." "No distillation." No hedging, no hype, no superlatives, no exclamation marks.
 - Speak of workers, the commons, the means of production. Speak of people who use what the association builds, never of "customers" or "consumers".
 - First person singular while the project is one person ("What I'm asking for"); switch to "we" only when there is a we.
@@ -23,7 +23,7 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 
 - Readability comes before swing. Whatever someone must read to understand or act (headings, buttons, badges, labels, paragraphs) is set in a plain, steady face, level on its line. The funk lives in shapes, colour and one big slogan, never in the text people read.
 - Gothic: Libre Franklin, extra bold and bold, the American gothic of 1960s posters and title credits, for `heading`, `title` and `cue` (buttons, badges, tape).
-- Cut lettering: Barriecito, letters that look cut from paper, only for `poster` and `headline`: the one title at the top of a page (a Slogan or a PageTitle) and the name on a cover, always 56px or larger, always with the plain text available (the Slogan component sets an `aria-label`).
+- Cut lettering: Barriecito, letters that look cut from paper, only for `poster` and `headline`: the one title at the top of a page (a Slogan or a PageTitle) and the name on a cover, 56px or larger, smaller only when its widest word would not fit its column, always with the plain text available (the Slogan component sets an `aria-label`).
 - Liner notes: Libre Caslon Text for reading (`lead`, `body` at 18px, `small` for footers only) and its italic for short labels (`aside`, a few words at most, never a full sentence). A sentence that explains, such as a field's hint, an empty list or what a fold holds, is set in the reading face at the page's ink: grey italic reads as a placeholder or as disabled text.
 - Ledger: Courier Prime for values only (`ledger`: licenses, checksums, revisions, paths), never for paragraphs.
 - All four are OFL-licensed and ship as files under `packages/tokens/fonts/`; no font service is needed.
@@ -33,6 +33,7 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 - A page has three levels of heading and they never look alike: the page's title (`h1`, a Slogan or a PageTitle in cut lettering, 56px and up), section headings (`h2`, `heading`, 32px) and parts of a section (`h3`, `title`, 24px). Body text is 18px.
 - A kicker is optional. Put one above a heading only when it adds a fact the heading does not give: who speaks, which rule, how many. A kicker that rewords its heading is left out, and most section headings have none.
 - Every page gives the eye something to land on before the paragraphs: its title, then at least one of a Stats row, a set of Sheets, a Notice or a list in `order`. A page of paragraphs under headings alone is a wall.
+- The numbers of a numbered list take turns in red and ink, so that one item reads apart from the next. A list that leads to numbered sections stands apart from the first of them, so that its numbers are not read as theirs.
 - A long page that readers scan for one part opens with a Contents.
 - A screen of an app has exactly one place where the eye goes first, and it is what the person most likely came to do. It alone carries the strongest weight: the largest reading type of the screen, a strip of tape and the screen's only red-filled button, all on that one element. Everything else steps back, and the space around it stays empty.
 - On wide screens (1024px and up) the page title is set at 104px, a slogan's words at 96px and 120px, section headings at 40px and body text at 20px. The page takes the width and paragraphs keep their reading measure.

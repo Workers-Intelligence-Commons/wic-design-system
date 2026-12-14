@@ -254,7 +254,7 @@ describe("PageTitle", () => {
   test("is the page's only h1, with its bar hidden from screen readers", () => {
     const out = html(<PageTitle kicker="who decides">Governance</PageTitle>);
     expect(out.match(/<h1/g)).toHaveLength(1);
-    expect(out).toContain('<h1 class="wic-page-title-text"><span class="wic-page-title-kicker">who decides</span>Governance</h1>');
+    expect(out).toContain('<h1 class="wic-page-title-text" style="--wic-word:5.236"><span class="wic-page-title-kicker">who decides</span>Governance</h1>');
     expect(out).toContain('aria-hidden="true"');
   });
 });
@@ -273,5 +273,21 @@ describe("Contents", () => {
     const out = html(<Contents title="on this page" items={[{ href: "#a", label: "Part A", items: [{ href: "#a1", label: "Article 1" }] }]} />);
     expect(out).toContain('<nav class="wic-contents" aria-label="on this page">');
     expect(out).toContain('<li><a href="#a">Part A</a><ol><li><a href="#a1">Article 1</a></li></ol></li>');
+  });
+});
+
+describe("cut lettering that fits its column", () => {
+  test("a title gives the stylesheet the width of its widest word, so a long word shrinks instead of overflowing", async () => {
+    const { PageTitle } = await import("./index.ts");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const width = (title: string) => Number(renderToStaticMarkup(<PageTitle>{title}</PageTitle>).match(/--wic-word:([\d.]+)/)![1]);
+    expect(width("Contributeur·ices")).toBeGreaterThan(width("Mission"));
+    expect(width("Les critiques de l'IA")).toBe(width("critiques"));
+  });
+
+  test("each word of a slogan carries its own width", async () => {
+    const { Slogan } = await import("./index.ts");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    expect(renderToStaticMarkup(<Slogan>{"posséder l'intelligence"}</Slogan>).match(/--wic-word/g)).toHaveLength(2);
   });
 });

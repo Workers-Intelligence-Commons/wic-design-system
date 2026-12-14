@@ -1,6 +1,7 @@
 Workers' Intelligence Commons design system notice
 
-This repository holds the brand book, tokens, fonts, logos and components
+This repository holds the brand book, tokens, fonts, logos, brand images and
+components
 of Workers' Intelligence Commons.
 
 
@@ -10,6 +11,8 @@ Licenses
   LICENSE.
 - Fonts in packages/tokens/fonts: OFL-1.1, each with its license file
   alongside.
-- WPT, WIC and Wica monograms in packages/tokens/logos, and their drawings in
-  the Mark component and in every build that contains it: not licensed,
-  all rights reserved.
+- WPT, WIC and Wica monograms in packages/brand/marks, the brand images in
+  packages/brand/exports, and the drawings of the monograms in the Mark
+  component and in every build that contains it: not licensed, all rights
+  reserved. The scripts that make the brand images are under
+  AGPL-3.0-or-later.

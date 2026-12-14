@@ -75,6 +75,15 @@ The monograms share one construction, cut from paper: the W of the workers, in i
 - Keep clear space of half the mark's height; minimum 24px tall; never redraw or straighten the pieces.
 - On screen, the `Mark` component draws every monogram from these files in the inks of the current theme.
 
+## Brand images
+
+Every image of a brand outside a page is made from its monogram, the tokens and the fonts, in both themes: dark images count as much as light ones. Each brand has one phrase, set in cut lettering with the Slogan's rhythm, under a credit in small italics. The phrase and the credit are the same on every image of the brand.
+
+- Avatar: the mark alone on paper, inside the circle a network cuts it into. There the circle's edge is the margin, so the clear space shrinks to a quarter of the mark's height.
+- Banner (three by one, for X, Mastodon and Bluesky) and LinkedIn cover (six by one): the credit and the phrase on the right. The lower left stays empty, because the network lays the avatar over it, and the top and bottom edges stay empty, because phones crop them.
+- Link preview and GitHub preview: the mark and the credit at the top left, the phrase under them.
+- App icons: the mark on paper for a home screen, with the inner 80% circle kept for maskable icons; the browser tab icon is the mark alone, and its SVG follows the system's theme.
+
 ## Iconography
 
 - Icons come from the organisation's [wic-icons](https://github.com/Workers-Intelligence-Commons/wic-icons) repository, recut as cut paper in one ink, like the marks: solid paper silhouettes (a hand, a factory roof, a disc), no outlines.
@@ -83,20 +92,23 @@ The monograms share one construction, cut from paper: the W of the workers, in i
 
 ## Packages
 
-The repository is a Bun workspace. `bun install` at the root installs it, `bun run build` builds every package into its `dist/`, and `bun run test` checks the components.
+The repository is a Bun workspace. `bun install` at the root installs it, `bun run build` builds every package into its `dist/`, and `bun run test` checks the components and the brand images.
 
-- `packages/tokens` (`@workers-intelligence-commons/tokens`): the tokens and the brand files.
+- `packages/tokens` (`@workers-intelligence-commons/tokens`): the tokens and the fonts.
   - `tokens.json` holds every token: colours in both themes, spacing, radius, tilt, shadow, motion, fonts and text styles, each with its usage.
   - `tokens.css` is built from `tokens.json`. It sets every token as a CSS variable, loads the fonts, switches to the dark theme with the system setting or `data-theme="dark"` on the root element, and gives one class per text style.
   - `fonts/` holds the four families, each with its OFL-1.1 license.
-  - `logos/` holds the WPT, WIC and Wica monograms: normal, reverse for dark grounds, and single red.
 - `packages/components` (`@workers-intelligence-commons/components`): React 19 components, each described in a guideline file beside the package manifest.
   - For pages: `Button`, `ButtonLink`, `Badge`, `Slogan`, `PageTitle`, `SectionHeading`, `Notice`, `Stats`, `Contents`, `SourceCard`, `Sheet`, `Poster`, `Dialog` and `Mark`.
   - For forms: `TextInput`, `TextArea`, `Select`, `Picker`, `Checkbox` and `Switch`, and for credentials `AccountField`, `CurrentPasswordField`, `NewPasswordField` and `SecretField`.
   - For conversations with a model: `MessageList`, `Message`, `Composer`, `ConversationList`, `ConversationItem`, `BranchSwitcher`, `ToolCall`, `Question`, `Status` and `Skeleton`.
   - The package exports the components as ES modules with their types, and `styles.css` for their styles.
   - `global.js` is the same components for a page without a bundler: it reads React from `window.React` and sets `window.WIC`.
-  - The `Mark` drawings are generated from `packages/tokens/logos` at build time.
+  - The `Mark` drawings are generated from `packages/brand/marks` at build time.
+- `packages/brand` (`@workers-intelligence-commons/brand`): the monograms and the brand images.
+  - `marks/` holds the WPT, WIC and Wica monograms: normal, reverse for dark grounds, and single red. They are the only source of every drawing of a mark.
+  - `exports/` holds the brand images, one folder per use and one file per brand, theme and size. They are kept in the repository so that anyone can upload them.
+  - `bun run build` in the package makes `exports/` again with Chromium (found on the PATH, or named by `WIC_CHROMIUM`). Run it after a mark, a token, a font, a phrase or a layout changes; the package's test fails until `exports/` matches its sources.
 - `examples/support`: the support page of WPT, built from both packages. `bun run dev` in its folder serves it; `bun run build` writes it to `dist/`.
 - `NOTICE`: the license of each part.
 

@@ -1,16 +1,15 @@
 {
   "name": "@workers-intelligence-commons/tokens",
   "version": "0.0.0",
-  "description": "Colours, spacing, type, fonts and logos of Workers' Intelligence Commons.",
-  "license": "AGPL-3.0-or-later AND OFL-1.1 AND LicenseRef-WIC-Logos",
+  "description": "Colours, spacing, type and fonts of Workers' Intelligence Commons.",
+  "license": "AGPL-3.0-or-later AND OFL-1.1",
   "repository": { "type": "git", "url": "git+https://github.com/Workers-Intelligence-Commons/wic-design-system.git", "directory": "packages/tokens" },
   "type": "module",
-  "files": ["dist", "tokens.json", "fonts", "logos"],
+  "files": ["dist", "tokens.json", "fonts"],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./tokens.json",
-    "./fonts/*": "./fonts/*",
-    "./logos/*": "./logos/*"
+    "./fonts/*": "./fonts/*"
   },
   "scripts": {
     "build": "bun scripts/build.ts"

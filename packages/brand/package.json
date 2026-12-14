@@ -1,0 +1,22 @@
+{
+  "name": "@workers-intelligence-commons/brand",
+  "version": "0.0.0",
+  "description": "Logos and brand images of Workers' Intelligence Commons: the monograms, and the avatars, banners, previews and app icons made from them.",
+  "license": "LicenseRef-WIC-Logos AND AGPL-3.0-or-later",
+  "repository": { "type": "git", "url": "git+https://github.com/Workers-Intelligence-Commons/wic-design-system.git", "directory": "packages/brand" },
+  "type": "module",
+  "files": ["marks", "exports"],
+  "exports": {
+    "./marks/*": "./marks/*",
+    "./exports/*": "./exports/*"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "typescript": "^7.0.2"
+  }
+}

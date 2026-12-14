@@ -2,18 +2,36 @@ import { type KeyboardEvent, type ReactNode, useState } from "react";
 import { Button } from "./Button.tsx";
 
 export interface ComposerProps {
+  /**
+   * Receives the trimmed text, and may return a promise. The box clears once it returns or resolves,
+   * and keeps the text if it rejects.
+   */
   onSend: (text: string) => void | Promise<void>;
+  /** A reply is being written: with `onStop`, adds a Stop button. */
   running?: boolean | undefined;
+  /** Called by the Stop button, shown while `running`. */
   onStop?: (() => void | Promise<void>) | undefined;
+  /** Adds a Cancel button, for editing a sent message whose text is in `defaultValue`. */
   onCancel?: (() => void) | undefined;
+  /** The accessible name of the text box; "Message" by default. */
   label?: string | undefined;
+  /** Shown in the empty box; none by default. */
   placeholder?: string | undefined;
+  /** The text the box starts with. */
   defaultValue?: string | undefined;
+  /** The label of the send button; "Send" by default. */
   sendLabel?: string | undefined;
-  /** Controls for the next message, such as a Picker of the model, in the box at the start of the actions. */
+  /**
+   * Controls for the next message, at the start of the row under the text, such as a Picker of the
+   * model with `placement="above"`.
+   */
   tools?: ReactNode;
 }
 
+/**
+ * The box where a person writes the next message. Enter sends and Shift+Enter adds a line. The send
+ * button is disabled while the text is empty or a send is under way.
+ */
 export function Composer({ onSend, running = false, onStop, onCancel, label = "Message", placeholder, defaultValue = "", sendLabel = "Send", tools }: ComposerProps) {
   const [text, setText] = useState(defaultValue);
   const [sending, setSending] = useState(false);
@@ -51,18 +69,12 @@ export function Composer({ onSend, running = false, onStop, onCancel, label = "M
         {tools}
         <span className="wic-composer-hint">Enter sends, Shift+Enter adds a line</span>
         {onCancel && (
-          <Button variant="quiet" onClick={onCancel}>
-            Cancel
-          </Button>
+          <Button variant="quiet" onClick={onCancel} label="Cancel" />
         )}
         {running && onStop && (
-          <Button variant="ink" onClick={() => void onStop()}>
-            Stop
-          </Button>
+          <Button variant="ink" onClick={() => void onStop()} label="Stop" />
         )}
-        <Button type="submit" variant="primary" disabled={sending || !text.trim()}>
-          {sendLabel}
-        </Button>
+        <Button type="submit" variant="primary" disabled={sending || !text.trim()} label={sendLabel} />
       </div>
       </div>
     </form>

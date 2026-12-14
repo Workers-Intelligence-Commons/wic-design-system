@@ -1,12 +1,13 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cx } from "./cx.ts";
+import type { Calm, WordsBetween } from "./rules.ts";
 import { Tip, type TipSide } from "./Tip.tsx";
 
-interface IconCommon {
-  /** The icon, drawn in `currentColor`. */
+interface IconCommon<L extends string = string> {
+  /** The icon, such as one from wic-icons, drawn in `currentColor`. */
   icon: ReactNode;
-  /** The words of the tooltip and of the accessible name. */
-  label: string;
+  /** The words of the tooltip and of the accessible name, which are always the same. */
+  label: L;
   /** The side the tooltip opens on; `up` by default. */
   tip?: TipSide;
   /** A number beside the icon, such as how many calls of one kind a reply made. */
@@ -36,25 +37,37 @@ function Inside({ icon, label, count, word }: IconCommon) {
   );
 }
 
-export interface IconButtonProps extends IconCommon, Omit<ComponentProps<"button">, "children"> {}
+/** The rules of an icon's words. */
+type IconWords<L extends string> = WordsBetween<L, 1, 6, "IconButton: six words or fewer"> & Calm<L, "IconButton: no exclamation mark">;
+
+/**
+ * Any other attribute of a button goes through, such as `onClick`, `aria-expanded` or `data-*`,
+ * except an accessible name, which is the label.
+ */
+export type IconButtonProps<L extends string = string> = IconCommon<L> &
+  Omit<ComponentProps<"button">, "children" | "aria-label" | "aria-labelledby"> &
+  IconWords<L>;
 
 /** An icon alone as a button, with its words in a tooltip and in its accessible name. */
-export function IconButton({ icon, label, tip, count, word, on, type = "button", className, disabled, ...rest }: IconButtonProps) {
+export function IconButton<const L extends string>({ icon, label, tip, count, word, on, type = "button", className, disabled, ...rest }: IconButtonProps<L>) {
   const common = { icon, label, tip, count, word, on };
   return (
-    <button type={type} aria-label={label} disabled={disabled} aria-disabled={disabled === true || undefined} {...rest} className={look(common, className)}>
+    <button type={type} disabled={disabled} aria-disabled={disabled === true || undefined} {...rest} aria-label={label} className={look(common, className)}>
       <Inside {...common} />
     </button>
   );
 }
 
-export interface IconLinkProps extends IconCommon, Omit<ComponentProps<"a">, "children"> {}
+/** Any other attribute of a link goes through, such as `href`, except an accessible name, which is the label. */
+export type IconLinkProps<L extends string = string> = IconCommon<L> &
+  Omit<ComponentProps<"a">, "children" | "aria-label" | "aria-labelledby"> &
+  IconWords<L>;
 
 /** An icon alone as a link, with its words in a tooltip and in its accessible name. */
-export function IconLink({ icon, label, tip, count, word, on, className, ...rest }: IconLinkProps) {
+export function IconLink<const L extends string>({ icon, label, tip, count, word, on, className, ...rest }: IconLinkProps<L>) {
   const common = { icon, label, tip, count, word, on };
   return (
-    <a aria-label={label} {...rest} className={look(common, className)}>
+    <a {...rest} aria-label={label} className={look(common, className)}>
       <Inside {...common} />
     </a>
   );

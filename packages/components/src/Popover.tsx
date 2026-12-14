@@ -30,16 +30,20 @@ export interface PopoverProps {
   trigger: (open: boolean, toggle: () => void) => ReactNode;
   /** The accessible name of the sheet. */
   label: string;
-  /** Where the sheet opens from its button; `right` by default. */
+  /** Where the sheet opens from its button: `right` by default, `above`, `below` or `below-end`. */
   side?: PopoverSide;
   /** What the sheet holds, given the way to close it. */
   children: (close: () => void) => ReactNode;
+  /** Classes of the consumer for the sheet. */
   className?: string;
 }
 
 /**
- * A small sheet that opens from the button that names it. Opening moves the focus into it; Escape
- * closes it and gives the focus back to the button, and a press elsewhere closes it.
+ * A small sheet that opens from the button that names it, such as a person's menu. Opening moves the
+ * focus to the first thing the sheet holds. Escape closes it and gives the focus back to the button,
+ * and a press elsewhere closes it. The sheet is placed on the screen from its button's place, so a
+ * box that scrolls or clips around the button never cuts it, and it stays inside the window as the
+ * window or its own content changes size.
  */
 export function Popover({ trigger, label, side = "right", children, className }: PopoverProps) {
   const [open, setOpen] = useState(false);

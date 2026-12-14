@@ -32,7 +32,7 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 
 - A page has three levels of heading and they never look alike: the page's title (`h1`, a Slogan or a PageTitle in cut lettering, 56px and up), section headings (`h2`, `heading`, 32px) and parts of a section (`h3`, `title`, 24px). Body text is 18px.
 - A kicker is optional. Put one above a heading only when it adds a fact the heading does not give: who speaks, which rule, how many. A kicker that rewords its heading is left out, and most section headings have none.
-- Every page gives the eye something to land on before the paragraphs: its title, then at least one of a Stats row, a set of Sheets, a Notice or a list in `order`. A page of paragraphs under headings alone is a wall.
+- Every page gives the eye something to land on before the paragraphs: its title, then at least one of a Stats row, a set of Sheets, a Notice or a list in `order`. A page of paragraphs under headings alone is a wall. An article, such as a piece of news, is read from start to end like a letter and is not a wall.
 - The numbers of a numbered list take turns in red and ink, so that one item reads apart from the next. A list that leads to numbered sections stands apart from the first of them, so that its numbers are not read as theirs.
 - A long page that readers scan for one part opens with a Contents.
 - A screen of an app has exactly one place where the eye goes first, and it is what the person most likely came to do. It alone carries the strongest weight: the largest reading type of the screen, a strip of tape and the screen's only red-filled button, all on that one element. Everything else steps back, and the space around it stays empty.
@@ -97,15 +97,194 @@ Every image of a brand outside a page is made from its monogram, the tokens and 
 - Status uses the glyphs `■ ✕ ○`.
 - The references are workers, their work and their music, not a party: prefer the hand, the factory and the cut bar over the hammer and sickle.
 
+## Components
+
+Each component below follows the general sections above. Its subsection holds only its own rules.
+
+The components' types hold the rules about their texts, lists and sizes. A text written in the code, or in a copy object declared `as const`, that breaks one fails type checking with the rule's words, such as "Slogan: six words or fewer"; a text known only at run time is not checked. The `checks` package measures the rules that only a drawn page shows. A rule neither can hold, such as whether a slogan states a rule the project holds, is kept by reading this text.
+
+### Button
+
+- A cut sheet of paper. Its label is one action in one to four words, verb first, such as "Propose a source".
+- `primary` is red and appears at most once per view, for what the page is for. `ink` is for a strong secondary action. `quiet` is for everything else.
+- A button that shows only an icon needs an accessible name.
+
+### ButtonLink
+
+- It looks like a Button and follows the same rules for its label and its variant.
+- Use it when the action opens a page. Use a Button when the action happens on this page.
+
+### Badge
+
+- A scrap of paper pasted barely crooked. It says a source's status in one word with its glyph.
+- A license name is set in the typewriter face, underlined, such as "AGPL-3.0-or-later".
+- Do not invent other statuses. A source is admitted, refused or still pending a signed decision.
+
+### Slogan
+
+- The rhythm, the one slogan per page and the silence around it are set in Rhythm and layout. Cut bars of `ink` and `ochre` swing around it.
+- Six words or fewer.
+- A kicker says who speaks or which rule.
+- A slogan states a rule the project actually holds, never a marketing claim.
+- A page has either a Slogan or a PageTitle, never both.
+
+### PageTitle
+
+- The page's name in cut lettering, with a red bar cut under it. It is the `h1` of every page that has no Slogan.
+- The name is one to four words.
+- One per page.
+
+### SectionHeading
+
+- Its sizes and its kicker follow Hierarchy.
+
+### Notice
+
+- A cut sheet with a strip of ochre tape for its label, its text in the plain reading face.
+- It holds what readers must know before trusting anything else: the honest status, a draft warning, an open legal question.
+- Its text is one or two plain sentences.
+- Say what is missing, not what is coming.
+
+### Stats
+
+- Two to four figures in large gothic, each over a short label in plain words. Each figure sits under a cut bar of `ink`, `red` or `ochre`, so the row reads as a set.
+- It holds the facts a reader should see before the text: amounts received, counts, dates.
+- A figure that is not known yet is written as what it is, such as "0 €" or "none", never left out.
+
+### Contents
+
+- Links behind a strip of ochre, under a lowercase title such as "on this page".
+- It lists the parts of a page and at most one level of sub-parts.
+- A short page does not need one.
+
+### SourceCard
+
+- One sheet of the provenance ledger under a hand-cut ink strip: the source's name in the gothic `title`, its status Badge, and its facts with italic labels and typewritten values.
+- Write the license as its SPDX identifier or in its own words.
+- Shorten checksums with an ellipsis.
+- State the reason of a refusal in `decidedBy`.
+- Stack cards in one column.
+
+### Sheet
+
+- A cut page of `paper-raised` with a hand-cut strip across its top. Its title is one or two words in the gothic `title`.
+- It holds one option among a few parallel ones, such as the ways to give or the steps of a process.
+- Give parallel sheets different tones so that they read as a set.
+- A record of a source is a SourceCard, not a Sheet.
+
+### Poster
+
+- Raised paper with a light grain, cut edges and a strip of ochre tape at each top corner. The tape is left out on narrow screens.
+- One Poster per view, for what the view is about, such as a conversation.
+- A choice among a few parallel options is a set of Sheets, not a Poster.
+
+### Dialog
+
+- A sheet of `paper-raised` under the ink strip of a Sheet, with the page behind it laid under a screen of paper. Its title is in the gothic `title`.
+- Centred, the sheet is at most 720px wide.
+- The side placement is for navigation, such as a ConversationList.
+
+### Mark
+
+- Its size and clear space follow Logos.
+- Give it a label when it stands alone. Leave the label out when the name is written beside it.
+
+### TextInput, TextArea, Select, Checkbox and Switch
+
+- A label in the gothic `cue` over a box ruled in `line-strong`, with the value in the plain reading face. A Checkbox and a Switch set the label beside the box.
+- An error is set in `red-ink` after its ✕.
+- A hint is one sentence under the box. The hint of a Switch says what turning it on does, and may take several sentences.
+- A Switch is a square track whose knob slides right onto ochre when it is on.
+- A Switch is for a setting that takes effect at once, without a form to submit.
+- Write labels as nouns, such as "API key".
+- Write a placeholder as an example value.
+- Write an error as a plain sentence that says what to change.
+
+### Picker
+
+- A button with the current choice typed on it, which opens a panel pasted under or over it.
+- A slug is typed under its option's label in the ledger face.
+- With groups, the panel sets the groups in a column, each with its mark and the count of its options, beside the options of the group shown. On a narrow screen the column becomes a row above the list. The panel keeps its size while the groups change.
+- The chosen option and the group shown carry the ochre strip of the ConversationList.
+- For a handful of options that need no filter, use a Select.
+
+### AccountField, CurrentPasswordField, NewPasswordField and SecretField
+
+- Give each form one purpose. A sign-in has an account and a current password. A sign-up has an account and a new password. A reset request has an account alone.
+- A form that changes a password also shows the account, read-only, so that the password manager knows which login to update.
+
+### IconButton and IconLink
+
+- Its label is six words or fewer.
+- Disabled, it is set in `ink-muted` and does not lift.
+
+### Tip
+
+- A scrap of ink.
+- A tooltip says six words or fewer. Anything longer belongs on the page.
+
+### Popover
+
+- A small sheet of `paper-raised` pasted beside the button that names it.
+- It holds a short menu or a few lines. A task that needs a form is a Dialog.
+
+### Menu
+
+- Its rows and the place of a choice that destroys follow Shown or hidden. The destructive choice stands apart so that a hand aiming at another row cannot reach it.
+
+### Message and MessageList
+
+- The person's words are set on a raised scrap pasted to the right. The model's reply is printed on the page behind a rule of ink. Each is under its lowercase italic label.
+- A message being written ends with a red cursor. An interrupted or failed message says so with its glyph and word.
+
+### Composer
+
+- One ruled box holds the text and, under it, a row with the controls for the next message, the hint that Enter sends and Shift+Enter adds a line, and the buttons.
+- The text grows with what is written, up to a third of the window.
+- The hint takes the room the controls leave, on two lines when it must. On a narrow screen it goes under that row.
+- A Picker among the controls drops its border until it has the pointer.
+- The red Send button is the view's one primary action.
+
+### ConversationList and ConversationItem
+
+- The conversations stand newest first. The open one is marked by an ochre strip.
+- A title is cut with an ellipsis on one line.
+- Give an untitled conversation a word such as "Untitled", never an empty item.
+
+### BranchSwitcher
+
+- Two small arrows around the typewritten count, such as "2 / 3".
+- Place it in a Message's actions.
+
+### ToolCall
+
+- A folded slip: the tool's name typewritten, its state in a word and its glyph, and a short italic note while it runs.
+
+### Question
+
+- A sheet whose label is a strip of ochre tape, with the question set in the serif `lead`.
+- Ask one thing per sheet.
+- Put the button that answers yes or goes on first.
+
+### Status
+
+- One word with its glyph on a crooked scrap: running `○` on `ochre`, turning; waiting `○` on `ochre`; offline `✕` in `red-ink` on `red-soft`; done `■` on `ink`.
+- The status of a source is a Badge, not a Status.
+
+### Skeleton
+
+- Grey cut rules where text is about to appear, so the page keeps its shape while it loads.
+- Use it only for content that arrives on its own. A wait the person started is said in words on the control they used.
+
 ## Packages
 
-The repository is a Bun workspace. `bun install` at the root installs it, `bun run build` builds every package into its `dist/`, and `bun run test` checks the components and the brand images.
+The repository is a Bun workspace. `bun install` at the root installs it, `bun run build` builds every package into its `dist/`, and `bun run test` type-checks and tests the components and the checks, and checks the brand images.
 
 - `packages/tokens` (`@workers-intelligence-commons/tokens`): the tokens and the fonts.
   - `tokens.json` holds every token: colours in both themes, spacing, radius, tilt, shadow, motion, fonts and text styles, each with its usage.
   - `tokens.css` is built from `tokens.json`. It sets every token as a CSS variable, loads the fonts, switches to the dark theme with the system setting or `data-theme="dark"` on the root element, and gives one class per text style.
   - `fonts/` holds the four families, each with its OFL-1.1 license.
-- `packages/components` (`@workers-intelligence-commons/components`): React 19 components, each described in a guideline file beside the package manifest.
+- `packages/components` (`@workers-intelligence-commons/components`): React 19 components. The rules of each are in Components above, and its usage is documented on its props.
   - For pages: `Button`, `ButtonLink`, `Badge`, `Slogan`, `PageTitle`, `SectionHeading`, `Notice`, `Stats`, `Contents`, `SourceCard`, `Sheet`, `Poster`, `Dialog` and `Mark`.
   - For forms: `TextInput`, `TextArea`, `Select`, `Picker`, `Checkbox` and `Switch`, and for credentials `AccountField`, `CurrentPasswordField`, `NewPasswordField` and `SecretField`.
   - For the screens of an app: `IconButton`, `IconLink`, `Tip`, `Popover` and `Menu`.
@@ -113,6 +292,9 @@ The repository is a Bun workspace. `bun install` at the root installs it, `bun r
   - The package exports the components as ES modules with their types, and `styles.css` for their styles.
   - `global.js` is the same components for a page without a bundler: it reads React from `window.React` and sets `window.WIC`.
   - The `Mark` drawings are generated from `packages/brand/marks` at build time.
+- `packages/checks` (`@workers-intelligence-commons/checks`): the measures of the rules that only a drawn page shows, such as sideways scrolling, click targets, cut lettering, heading levels, italic sentences, contrast and the red button used once. A project opens each of its pages or screens in Chromium at the widths and themes the package names, runs the measures there, and fails on any problem they return.
+  - `installMeasures` runs inside a page and gives it `wicMeasures`, whose functions return each problem as a sentence. It uses nothing from outside itself, so a tool that drives a browser can send its source into the page.
+  - A project opens each of its pages or screens at every width of `WIDTHS` and in both `THEMES`, and fails when a measure finds a problem. Its own rules can be measured beside these.
 - `packages/brand` (`@workers-intelligence-commons/brand`): the monograms and the brand images.
   - `marks/` holds the WPT, WIC and Wica monograms: normal, reverse for dark grounds, and single red. They are the only source of every drawing of a mark.
   - `exports/` holds the brand images, one folder per use and one file per brand, theme and size. They are kept in the repository so that anyone can upload them.

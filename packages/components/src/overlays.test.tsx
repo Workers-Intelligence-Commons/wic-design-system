@@ -25,7 +25,7 @@ describe("IconButton", () => {
 
   test("as a link keeps its address and its words", () => {
     const out = html(<IconLink icon={dot} label="Home" href="/" aria-current="page" />);
-    expect(out).toContain('<a aria-label="Home" href="/" aria-current="page" class="wic-ib wic-focus wic-tipped wic-tip-up">');
+    expect(out).toContain('<a href="/" aria-current="page" aria-label="Home" class="wic-ib wic-focus wic-tipped wic-tip-up">');
   });
 });
 

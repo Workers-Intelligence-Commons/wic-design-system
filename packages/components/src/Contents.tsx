@@ -1,13 +1,18 @@
+import type { InLowercase } from "./rules.ts";
+
 export interface ContentsItem {
+  /** An anchor on the page, such as `#funding`. */
   href: string;
   label: string;
+  /** The sub-parts of this part. */
   items?: ContentsItem[];
 }
 
-export interface ContentsProps {
-  title: string;
+export type ContentsProps<T extends string = string> = {
+  /** Shown above the links, and the navigation's accessible name. */
+  title: T;
   items: ContentsItem[];
-}
+} & InLowercase<T, "Contents: the title is lowercase">;
 
 function List({ items }: { items: ContentsItem[] }) {
   return (
@@ -22,8 +27,8 @@ function List({ items }: { items: ContentsItem[] }) {
   );
 }
 
-/** The table of contents of a long page: links to its parts, at most two levels deep. */
-export function Contents({ title, items }: ContentsProps) {
+/** The table of contents of a long page: links to its parts and their sub-parts. */
+export function Contents<const T extends string>({ title, items }: ContentsProps<T>) {
   return (
     <nav className="wic-contents" aria-label={title}>
       <span className="wic-contents-title">{title}</span>

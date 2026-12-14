@@ -10,9 +10,10 @@ export interface TipProps extends ComponentProps<"span"> {
 }
 
 /**
- * The words of an element shown on hover and on keyboard focus. The element carries `wic-tipped` and
- * `wic-tip-<side>` and holds the Tip; the Tip is hidden from screen readers, so the element needs the
- * same words as its accessible name.
+ * The words of an element shown on hover with a mouse and on keyboard focus, never on a touch
+ * screen's leftover hover. IconButton and IconLink carry one. Any other element can, when it carries
+ * `wic-tipped` and `wic-tip-<side>` and holds the Tip. The Tip is hidden from screen readers, so the
+ * element needs the same words as its accessible name. An element that is expanded shows no tooltip.
  */
 export function Tip({ children, className, ...rest }: TipProps) {
   return (

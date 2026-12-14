@@ -1,9 +1,15 @@
 import { type ComponentProps, type ReactNode, useId } from "react";
 import { cx } from "./cx.ts";
 
+/**
+ * What every form control takes besides the native props of its control. The label, the hint and the
+ * error are tied to the control for screen readers. An `id` given by the consumer is kept.
+ */
 export interface FieldProps {
   label: ReactNode;
+  /** A sentence under the control. */
   hint?: ReactNode;
+  /** What is wrong, announced as soon as it appears, and the control marked invalid. */
   error?: ReactNode;
 }
 
@@ -37,6 +43,7 @@ function Notes({ id, hint, error }: { id: string; hint?: ReactNode; error?: Reac
   );
 }
 
+/** A text box with its label. */
 export function TextInput({ label, hint, error, className, type = "text", ...rest }: TextInputProps) {
   const { id, control } = useField({ hint, error }, rest.id);
   return (
@@ -50,6 +57,7 @@ export function TextInput({ label, hint, error, className, type = "text", ...res
   );
 }
 
+/** A text box of several lines with its label; three rows by default. */
 export function TextArea({ label, hint, error, className, rows = 3, ...rest }: TextAreaProps) {
   const { id, control } = useField({ hint, error }, rest.id);
   return (
@@ -63,6 +71,7 @@ export function TextArea({ label, hint, error, className, rows = 3, ...rest }: T
   );
 }
 
+/** A native select with its label. It takes native `<option>` children. */
 export function Select({ label, hint, error, className, ...rest }: SelectProps) {
   const { id, control } = useField({ hint, error }, rest.id);
   return (
@@ -76,6 +85,7 @@ export function Select({ label, hint, error, className, ...rest }: SelectProps) 
   );
 }
 
+/** A checkbox with its label beside it. */
 export function Checkbox({ label, hint, error, className, ...rest }: CheckboxProps) {
   const { id, control } = useField({ hint, error }, rest.id);
   return (
@@ -91,10 +101,7 @@ export function Checkbox({ label, hint, error, className, ...rest }: CheckboxPro
 
 export type SwitchProps = CheckboxProps;
 
-/**
- * A setting that is on or off and takes effect at once, without a form to submit: a checkbox
- * announced as a switch. The hint says what turning it on does.
- */
+/** A setting that is on or off: a checkbox announced as a switch. */
 export function Switch({ label, hint, error, className, ...rest }: SwitchProps) {
   const { id, control } = useField({ hint, error }, rest.id);
   return (
@@ -108,10 +115,14 @@ export function Switch({ label, hint, error, className, ...rest }: SwitchProps) 
   );
 }
 
-/** `name` is the key of the value in a submitted form: the consumer may replace the default. */
+/**
+ * The fields below tell password managers what they hold, through a type and an `autocomplete` they
+ * fix. `name` is the key of the value in a submitted form: the consumer may replace the default.
+ */
 type CredentialProps = FieldProps & Omit<ComponentProps<"input">, "type" | "autoComplete">;
 
 export type AccountFieldProps = CredentialProps & {
+  /** `email` by default, or `text`. */
   type?: "email" | "text";
   /** The person types the identifier of an account they are creating, not of one they have. */
   creating?: boolean;
@@ -135,7 +146,7 @@ export function CurrentPasswordField({ name = "current-password", ...rest }: Cur
   return <TextInput {...rest} type="password" name={name} autoComplete="current-password" />;
 }
 
-/** A password the person chooses; its length limits also reach the managers that generate one. */
+/** A password the person chooses. Its `minLength` and `maxLength` also become the `passwordrules` that managers follow when they generate one. */
 export function NewPasswordField({ minLength, maxLength, name = "new-password", ...rest }: NewPasswordFieldProps) {
   const rules = [minLength !== undefined && `minlength: ${minLength};`, maxLength !== undefined && `maxlength: ${maxLength};`].filter(Boolean).join(" ");
   return <TextInput {...rest} {...(rules ? { passwordrules: rules } : {})} minLength={minLength} maxLength={maxLength} type="password" name={name} autoComplete="new-password" />;
@@ -144,7 +155,7 @@ export function NewPasswordField({ minLength, maxLength, name = "new-password", 
 /** The opt-out attribute of each common password manager: 1Password, LastPass, Bitwarden and Dashlane. */
 const MANAGERS_IGNORE = { "data-1p-ignore": "", "data-lpignore": "true", "data-bwignore": "", "data-form-type": "other" };
 
-/** A secret that is not the person's own password, such as a token: password managers neither fill nor save it. */
+/** A secret that is not the person's own password, such as an API token or a password set for someone else: password managers neither fill nor save it. */
 export function SecretField(props: SecretFieldProps) {
   return <TextInput {...props} {...MANAGERS_IGNORE} type="password" autoComplete="off" />;
 }

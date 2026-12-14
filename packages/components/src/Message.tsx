@@ -4,15 +4,25 @@ import { cx } from "./cx.ts";
 export type MessageEnd = "interrupted" | "failed";
 
 export interface MessageProps {
+  /** Who wrote it: the person (`user`) or the model (`assistant`). */
   from: "user" | "assistant";
+  /** The label above the message; "you" or "assistant" by default. */
   label?: string | undefined;
+  /** The message is still being written: it ends with a cursor and is marked busy. */
   streaming?: boolean | undefined;
+  /** How an unfinished message ended, said with its glyph and word. */
   end?: MessageEnd | undefined;
+  /** Quiet buttons and a BranchSwitcher, under the text. */
   actions?: ReactNode;
-  /** A short line about the message (its model, its timings), shown on hover or focus beside the actions. */
+  /**
+   * A short line about the message (its model, its timings), at the end of the actions, shown while
+   * the message has the pointer or the focus. A tap focuses the message on a touch screen. Screen
+   * readers always read it.
+   */
   details?: ReactNode;
   /** Arrives pasted: for a message written while the reader watches, not for one already there. */
   entering?: boolean | undefined;
+  /** The paragraphs. */
   children: ReactNode;
 }
 
@@ -22,6 +32,7 @@ const END: Record<MessageEnd, { glyph: string; word: string }> = {
   failed: { glyph: "✕", word: "failed" },
 };
 
+/** One message of a conversation between a person and a model. */
 export function Message({ from, label = LABEL[from], streaming = false, end, actions, details, entering = false, children }: MessageProps) {
   return (
     <article

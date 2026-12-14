@@ -23,6 +23,7 @@ export function MenuRule() {
 }
 
 export interface MenuRowProps extends ComponentProps<"button"> {
+  /** Destroys something: it is set in red-ink. */
   danger?: boolean | undefined;
 }
 
@@ -40,11 +41,18 @@ export interface MenuProps {
   tip?: TipSide;
   /** The choices; destructive ones come last, after a rule. */
   items?: MenuItem[];
-  /** The rows themselves, for a menu whose rows are not plain choices. */
+  /**
+   * The rows themselves, for a menu whose rows are not plain choices, drawn with MenuRows, MenuRow
+   * and MenuRule. It receives the function that closes the menu. It replaces `items`.
+   */
   children?: (close: () => void) => ReactNode;
 }
 
-/** What something offers besides its one action, in words, behind three dots. */
+/**
+ * What something offers besides its one action, in words, behind a button with three dots. With
+ * `items`, choosing a row closes the menu, and the menu puts destructive choices last itself. It
+ * renders nothing when it has neither `items` nor `children`.
+ */
 export function Menu({ label, icon, tip = "left", items = [], children }: MenuProps) {
   if (children === undefined && items.length === 0) return null;
   const plain = items.filter((item) => !item.danger);

@@ -1,11 +1,17 @@
 import { MARKS } from "./marks.generated.ts";
 
-export interface MarkProps {
+import type { AtLeast24 } from "./rules.ts";
+
+export type MarkProps<H extends number = number> = {
+  /** The monogram: WPT, WIC or Wica. */
   name: "wpt" | "wic" | "wica";
+  /** `two-ink`, the default, or `red` for the single-ink mark. */
   tone?: "two-ink" | "red";
-  height?: number;
+  /** The height in pixels; 32 by default. A height under 24 is raised to 24. */
+  height?: H;
+  /** The accessible name. Without it the mark is hidden from screen readers. */
   label?: string;
-}
+} & AtLeast24<H, "Mark: at least 24px tall">;
 
 type Shape = (typeof MARKS)[keyof typeof MARKS]["ink" | "red"][number];
 
@@ -15,7 +21,8 @@ function draw(shape: Shape, key: number) {
   return shape.type === "polygon" ? <polygon key={key} points={shape.points} /> : <path key={key} d={shape.d} fillRule={"fillRule" in shape ? shape.fillRule : undefined} />;
 }
 
-export function Mark({ name, tone = "two-ink", height = 32, label }: MarkProps) {
+/** A monogram, drawn from the logo files in the inks of the current theme, so it reverses by itself on dark grounds. */
+export function Mark<const H extends number = 32>({ name, tone = "two-ink", height = 32 as H, label }: MarkProps<H>) {
   const mark = MARKS[name];
   const h = Math.max(MIN_HEIGHT, height);
   const access = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };

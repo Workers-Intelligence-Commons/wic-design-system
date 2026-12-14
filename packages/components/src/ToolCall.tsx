@@ -4,9 +4,12 @@ import { cx } from "./cx.ts";
 export type ToolCallState = "running" | "awaiting_approval" | "done" | "error";
 
 export interface ToolCallProps {
+  /** The tool's name. */
   name: string;
   state: ToolCallState;
+  /** A short note, given while the call runs. */
   progress?: string | undefined;
+  /** The input and output, shown when the slip is unfolded, usually `<pre>` blocks. */
   children?: ReactNode;
 }
 
@@ -17,6 +20,7 @@ const STATE: Record<ToolCallState, { glyph: string; word: string }> = {
   error: { glyph: "✕", word: "error" },
 };
 
+/** One call a model made to a tool. It stays folded until the person opens it. */
 export function ToolCall({ name, state, progress, children }: ToolCallProps) {
   const { glyph, word } = STATE[state];
   return (

@@ -14,11 +14,13 @@ export interface PickerProps {
   /** What is being chosen, for example "Model": the accessible name of the button and the list. */
   label: string;
   options: PickerOption[];
+  /** The `value` of the chosen option, or `null` when none is chosen. */
   value: string | null;
+  /** Receives the `value` of the option chosen. */
   onChange: (value: string) => void;
-  /** Where the list opens: `above` for a picker near the bottom of the page. */
+  /** Where the list opens: `below` by default, `above` for a picker near the bottom of the page. */
   placement?: "below" | "above";
-  /** Shown on the button when no option is chosen. */
+  /** Shown on the button when no option is chosen; "Choose" by default. */
   placeholder?: string;
   disabled?: boolean | undefined;
   /** A small mark for a group in the column of groups, such as the logo of a provider. */
@@ -57,6 +59,19 @@ export function groupOptions(options: PickerOption[], filter: string): Group[] {
   return groups;
 }
 
+/**
+ * A choice among many options, such as the model of a conversation: a button that opens a panel of
+ * options.
+ *
+ * When options have groups, the panel lists the options of one group beside a column of the groups,
+ * which screen readers hear as a list of tabs. It opens on the group of the chosen option.
+ *
+ * With a filter field, the focus starts in it, and typing lists the matching options of every group
+ * under the name of their group (see `groupOptions`). Without one, the list takes the focus and the
+ * same keys. The up and down arrows move through the options listed, Enter chooses one, and Escape
+ * closes the panel and gives the focus back to the button. While the filter is empty, the left and
+ * right arrows show the previous and the next group. A press outside closes the panel.
+ */
 export function Picker({ label, options, value, onChange, placement = "below", placeholder = "Choose", disabled, groupIcon, filterable = options.length > 8 }: PickerProps) {
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("");

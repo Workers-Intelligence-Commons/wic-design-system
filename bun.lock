@@ -22,6 +22,10 @@
         "typescript": "^7.0.2",
       },
     },
+    "packages/checks": {
+      "name": "@workers-intelligence-commons/checks",
+      "version": "0.0.0",
+    },
     "packages/components": {
       "name": "@workers-intelligence-commons/components",
       "version": "0.0.0",
@@ -95,6 +99,8 @@
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.0.2", "", { "os": "win32", "cpu": "x64" }, "sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g=="],
 
     "@workers-intelligence-commons/brand": ["@workers-intelligence-commons/brand@workspace:packages/brand"],
+
+    "@workers-intelligence-commons/checks": ["@workers-intelligence-commons/checks@workspace:packages/checks"],
 
     "@workers-intelligence-commons/components": ["@workers-intelligence-commons/components@workspace:packages/components"],
 

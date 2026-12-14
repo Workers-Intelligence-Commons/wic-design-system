@@ -6,6 +6,6 @@
   "workspaces": ["packages/*", "examples/*"],
   "scripts": {
     "build": "bun run --filter @workers-intelligence-commons/tokens build && bun run --filter @workers-intelligence-commons/components build",
-    "test": "bun run --filter @workers-intelligence-commons/components test && bun run --filter @workers-intelligence-commons/brand test"
+    "test": "bun run --filter @workers-intelligence-commons/components typecheck && bun run --filter @workers-intelligence-commons/components test && bun run --filter @workers-intelligence-commons/checks typecheck && bun run --filter @workers-intelligence-commons/brand test"
   }
 }

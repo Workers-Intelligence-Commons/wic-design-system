@@ -18,7 +18,7 @@ describe("Badge", () => {
 
 describe("Slogan", () => {
   test("is the page heading and keeps the plain sentence as its accessible label", () => {
-    const out = html(<Slogan>When in doubt, refused</Slogan>);
+    const out = html(<Slogan text="When in doubt, refused" />);
     expect(out).toContain('<h1 class="wic-slogan-text" aria-label="When in doubt, refused">');
     expect(out.match(/class="wic-w"/g)).toHaveLength(4);
   });
@@ -46,7 +46,7 @@ describe("Notice", () => {
 
 describe("ButtonLink", () => {
   test("is a real link to its destination", () => {
-    expect(html(<ButtonLink href="https://example.org/repo">Open the repository</ButtonLink>)).toMatch(/^<a href="https:\/\/example.org\/repo" class="[^"]*">Open the repository<\/a>$/);
+    expect(html(<ButtonLink href="https://example.org/repo" label="Open the repository" />)).toMatch(/^<a href="https:\/\/example.org\/repo" class="[^"]*">Open the repository<\/a>$/);
   });
 });
 
@@ -59,7 +59,7 @@ describe("SectionHeading", () => {
 
 describe("Mark", () => {
   test("is never drawn under the 24px minimum", () => {
-    expect(html(<Mark name="wpt" height={12} />)).toContain('height="24"');
+    expect(html(<Mark name="wpt" height={12 as number} />)).toContain('height="24"');
   });
 
   test("is hidden from assistive technology unless it carries a label", () => {
@@ -252,7 +252,7 @@ describe("SectionHeading", () => {
 
 describe("PageTitle", () => {
   test("is the page's only h1, with its bar hidden from screen readers", () => {
-    const out = html(<PageTitle kicker="who decides">Governance</PageTitle>);
+    const out = html(<PageTitle kicker="who decides" text="Governance" />);
     expect(out.match(/<h1/g)).toHaveLength(1);
     expect(out).toContain('<h1 class="wic-page-title-text" style="--wic-word:5.236"><span class="wic-page-title-kicker">who decides</span>Governance</h1>');
     expect(out).toContain('aria-hidden="true"');
@@ -280,7 +280,7 @@ describe("cut lettering that fits its column", () => {
   test("a title gives the stylesheet the width of its widest word, so a long word shrinks instead of overflowing", async () => {
     const { PageTitle } = await import("./index.ts");
     const { renderToStaticMarkup } = await import("react-dom/server");
-    const width = (title: string) => Number(renderToStaticMarkup(<PageTitle>{title}</PageTitle>).match(/--wic-word:([\d.]+)/)![1]);
+    const width = (title: string) => Number(renderToStaticMarkup(<PageTitle text={title} />).match(/--wic-word:([\d.]+)/)![1]);
     expect(width("Contributeur·ices")).toBeGreaterThan(width("Mission"));
     expect(width("Les critiques de l'IA")).toBe(width("critiques"));
   });
@@ -288,6 +288,6 @@ describe("cut lettering that fits its column", () => {
   test("each word of a slogan carries its own width", async () => {
     const { Slogan } = await import("./index.ts");
     const { renderToStaticMarkup } = await import("react-dom/server");
-    expect(renderToStaticMarkup(<Slogan>{"posséder l'intelligence"}</Slogan>).match(/--wic-word/g)).toHaveLength(2);
+    expect(renderToStaticMarkup(<Slogan text={"posséder l'intelligence"} />).match(/--wic-word/g)).toHaveLength(2);
   });
 });

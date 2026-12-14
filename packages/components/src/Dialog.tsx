@@ -3,18 +3,25 @@ import { Button } from "./Button.tsx";
 import { cx } from "./cx.ts";
 
 export interface DialogProps {
+  /** Whether the dialog is shown. The consumer owns it. */
   open: boolean;
-  /** Escape, the close button and a click on the screen around the sheet all call it. */
+  /** Escape, the close button and a click on the screen around the sheet all call it, and change nothing themselves. */
   onClose: () => void;
+  /** The heading of the sheet, and the dialog's accessible name. */
   title: string;
-  /** `center`: a sheet over the page. `side`: a sheet the height of the page, from its left edge. */
+  /**
+   * `center`, the default: a sheet over the middle of the page, whose body scrolls when it is taller
+   * than the page. `side`: a sheet the height of the page, against its left edge.
+   */
   placement?: "center" | "side";
+  /** The label of the close button; "Close" by default. */
   closeLabel?: string;
   /** Shown beside the title, before the close button. */
   actions?: ReactNode;
   children: ReactNode;
 }
 
+/** The browser's modal dialog: focus stays inside, the page behind is inert, and Escape closes it. */
 export function Dialog({ open, onClose, title, placement = "center", closeLabel = "Close", actions, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -46,9 +53,7 @@ export function Dialog({ open, onClose, title, placement = "center", closeLabel 
             {title}
           </h2>
           {actions}
-          <Button variant="quiet" onClick={onClose}>
-            {closeLabel}
-          </Button>
+          <Button variant="quiet" onClick={onClose} label={closeLabel} />
         </header>
         <div className="wic-dialog-body">{children}</div>
       </div>

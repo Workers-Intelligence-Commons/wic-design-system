@@ -9,7 +9,7 @@
     "directory": "packages/components"
   },
   "type": "module",
-  "files": ["dist", "*.md"],
+  "files": ["dist"],
   "sideEffects": ["*.css"],
   "exports": {
     ".": {

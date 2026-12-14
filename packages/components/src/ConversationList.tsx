@@ -3,22 +3,30 @@ import { cx } from "./cx.ts";
 import { Status } from "./Status.tsx";
 
 export interface ConversationListProps {
+  /** The accessible name of the navigation; "Conversations" by default. */
   label?: string | undefined;
+  /** The ConversationItems. */
   children: ReactNode;
 }
 
+/** What `link` receives: the class, the current-page mark and the content of the link. */
 export type ConversationLinkProps = Pick<ComponentProps<"a">, "className" | "children" | "aria-current">;
 
 export interface ConversationItemProps {
   title: string;
+  /** The open conversation: marked, and announced as the current page. */
   current?: boolean | undefined;
+  /** Shows a running Status after the title. */
   running?: boolean | undefined;
   /** Arrives pasted: for a conversation added while the list is shown. */
   entering?: boolean | undefined;
+  /** Where the plain link goes, when there is no `link`. */
   href?: string | undefined;
+  /** Returns the application's own link element, so that a router keeps its navigation. */
   link?: ((props: ConversationLinkProps) => ReactNode) | undefined;
 }
 
+/** The column of a person's conversations: a navigation landmark that holds ConversationItems. */
 export function ConversationList({ label = "Conversations", children }: ConversationListProps) {
   return (
     <nav className="wic-conversations" aria-label={label}>
@@ -27,6 +35,7 @@ export function ConversationList({ label = "Conversations", children }: Conversa
   );
 }
 
+/** One conversation of a ConversationList, as a link. */
 export function ConversationItem({ title, current = false, running = false, entering = false, href, link = (props) => <a href={href} {...props} /> }: ConversationItemProps) {
   return (
     <li className={cx("wic-conversation", current && "wic-conversation-current", entering && "wic-enter")}>

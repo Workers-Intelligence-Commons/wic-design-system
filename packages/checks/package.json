@@ -1,0 +1,19 @@
+{
+  "name": "@workers-intelligence-commons/checks",
+  "version": "0.0.0",
+  "description": "The rules of the design system that only a drawn page can show, measured inside the page.",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Workers-Intelligence-Commons/wic-design-system.git",
+    "directory": "packages/checks"
+  },
+  "type": "module",
+  "files": ["src"],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

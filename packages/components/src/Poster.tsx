@@ -7,6 +7,10 @@ export interface PosterProps {
   children: ReactNode;
 }
 
+/**
+ * The main surface of a view. It sets no padding and no scrolling. Its content scrolls inside it when
+ * the consumer gives it a height.
+ */
 export function Poster({ className, children }: PosterProps) {
   return <div className={cx("wic-poster", className)}>{children}</div>;
 }

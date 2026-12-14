@@ -7,8 +7,8 @@ of Workers' Intelligence Commons.
 
 Licenses
 
-- Brand book, tokens, components and examples: AGPL-3.0-or-later, see
-  LICENSE.
+- Brand book, tokens, components, checks and examples: AGPL-3.0-or-later,
+  see LICENSE.
 - Fonts in packages/tokens/fonts: OFL-1.1, each with its license file
   alongside.
 - WPT, WIC and Wica monograms in packages/brand/marks, the brand images in

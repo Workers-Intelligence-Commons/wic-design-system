@@ -1,7 +1,9 @@
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 
 export interface MessageListProps {
+  /** The accessible name of the log; "Messages" by default. */
   label?: string | undefined;
+  /** The Messages. */
   children: ReactNode;
 }
 
@@ -10,6 +12,11 @@ const BOTTOM_PX = 40;
 
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/**
+ * The messages of a conversation, as a log that scrolls in the height the consumer gives it. It opens
+ * at its end, and follows its end while a reply streams unless the reader has scrolled up. It glides
+ * there, or jumps when the reader asks for reduced motion.
+ */
 export function MessageList({ label = "Messages", children }: MessageListProps) {
   const ref = useRef<HTMLDivElement>(null);
   const atBottom = useRef(true);

@@ -1,13 +1,19 @@
 import type { FormEvent, ReactNode } from "react";
 
 export interface QuestionProps {
+  /** The question. */
   question: ReactNode;
+  /** The label, naming who asks, such as a tool server; "a question for you" by default. */
   from?: string | undefined;
+  /** Makes the sheet a form, and receives its submit event. */
   onSubmit?: ((event: FormEvent<HTMLFormElement>) => void) | undefined;
+  /** The buttons, under the rest. */
   actions?: ReactNode;
+  /** Form controls or a list of choices, under the question. */
   children?: ReactNode;
 }
 
+/** A sheet handed to the person when the conversation needs their answer before it goes on: an approval, a choice, a short form. */
 export function Question({ question, from = "a question for you", onSubmit, actions, children }: QuestionProps) {
   const body = (
     <>

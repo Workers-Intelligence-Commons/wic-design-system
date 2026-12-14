@@ -1,10 +1,19 @@
 export interface BranchSwitcherProps {
+  /** The version shown, from zero. */
   index: number;
+  /** How many versions there are. */
   count: number;
+  /** Receives the index of the version to show. */
   onPick: (index: number) => void;
+  /** The accessible name of the group; "Versions" by default. */
   label?: string | undefined;
 }
 
+/**
+ * Moves between the versions of one message, after an edit or a new reply, with an arrow on each side
+ * of the count. It renders nothing while there is a single version. The arrow past either end is
+ * disabled.
+ */
 export function BranchSwitcher({ index, count, onPick, label = "Versions" }: BranchSwitcherProps) {
   if (count < 2) return null;
   return (

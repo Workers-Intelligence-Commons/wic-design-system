@@ -1,15 +1,19 @@
 import { Badge } from "./Badge.tsx";
 
+/** Each fact that is not given is left out. */
 export interface SourceCardProps {
   name: string;
+  /** `pending` by default. */
   status?: "admitted" | "refused" | "pending";
   license?: string;
   credit?: string;
   revision?: string;
   checksum?: string;
+  /** The decision, shown under the label "decision". */
   decidedBy?: string;
 }
 
+/** One record of the provenance ledger: a source's name, its status and its known facts. */
 export function SourceCard({ name, status = "pending", license, credit, revision, checksum, decidedBy }: SourceCardProps) {
   const rows = (
     [

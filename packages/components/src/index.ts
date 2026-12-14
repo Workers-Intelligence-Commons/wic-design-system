@@ -27,3 +27,5 @@ export { Status, type StatusKind, type StatusProps } from "./Status.tsx";
 export { hushAfterKey, hushTips, Tip, type TipProps, type TipSide, TIPS_HUSHED } from "./Tip.tsx";
 export { ToolCall, type ToolCallProps, type ToolCallState } from "./ToolCall.tsx";
 export { Poster, type PosterProps } from "./Poster.tsx";
+export type { AtLeast24, Calm, InLowercase, ItemsBetween, WordCount, WordsBetween } from "./rules.ts";
+export { cutWidth, widestWord } from "./longest.ts";

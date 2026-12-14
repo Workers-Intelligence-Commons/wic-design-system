@@ -87,7 +87,7 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-contents-title { display: block; margin-bottom: var(--space-2); font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 24px; color: var(--ink-muted); }
 .wic-contents ol { list-style: none; margin: 0; padding: 0; }
 .wic-contents ol ol { padding-left: var(--space-4); margin-bottom: var(--space-2); }
-.wic-contents a { display: inline-block; padding: 2px 0; font-family: var(--font-gothic); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--ink); text-decoration: none; }
+.wic-contents a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-family: var(--font-gothic); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--ink); text-decoration: none; }
 .wic-contents ol ol a { font-family: var(--font-serif); font-weight: 400; font-size: 16px; }
 .wic-contents a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .wic-contents a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -104,7 +104,7 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-input:disabled { color: var(--ink-muted); cursor: not-allowed; }
 .wic-textarea { resize: vertical; }
 .wic-select { appearance: none; padding-right: var(--space-8); background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(-45deg, transparent 50%, var(--ink) 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
-.wic-field-hint { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 24px; color: var(--ink-muted); }
+.wic-field-hint { margin: 0; font-family: var(--font-serif); font-size: 17px; line-height: 24px; color: var(--ink); }
 .wic-field-error { display: flex; gap: var(--space-1); margin: 0; font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; color: var(--red-ink); }
 .wic-check { grid-template-columns: max-content 1fr; column-gap: var(--space-2); align-items: start; }
 .wic-check .wic-field-hint, .wic-check .wic-field-error { grid-column: 2; }
@@ -113,8 +113,6 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 /* Switch: a track cut square, its knob in ink; on, the track is ochre and the knob slides right. */
 .wic-switch { align-items: center; }
 .wic-switch .wic-check-label { font-family: var(--font-gothic); font-weight: 700; font-size: 17px; }
-/* What turning it on does is a sentence or more: set upright, not in the italic of short labels. */
-.wic-switch .wic-field-hint { font-style: normal; }
 .wic-switch-track { appearance: none; position: relative; width: 44px; height: 24px; margin: 0; border: 2px solid var(--ink); background: var(--paper-raised); cursor: pointer; transition: background var(--motion-quick) var(--ease-slide); }
 .wic-switch-track::before { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: var(--ink); transition: transform var(--motion-paste) var(--ease-paste), background var(--motion-quick); }
 .wic-switch-track:checked { background: var(--ochre); }
@@ -163,7 +161,7 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-composer-box .wic-picker-button { border-color: transparent; }
 .wic-composer-box .wic-picker-button:hover, .wic-composer-box .wic-picker[data-open] .wic-picker-button { border-color: var(--line-strong); }
 /* The hint takes the room left between the controls and the buttons, on two lines when it must. */
-.wic-composer-hint { flex: 1 1 0; min-width: 12ch; font-family: var(--font-serif); font-style: italic; font-size: 15px; line-height: 20px; color: var(--ink-muted); }
+.wic-composer-hint { flex: 1 1 0; min-width: 12ch; font-family: var(--font-serif); font-size: 15px; line-height: 20px; color: var(--ink); }
 /* On a narrow screen the keys go under the controls, which keep one row with the send button. */
 @media (max-width: 560px) { .wic-composer-hint { order: 1; flex: 1 1 100%; margin-right: 0; font-size: 14px; } .wic-composer-hint + * { margin-left: auto; } }
 
@@ -330,7 +328,7 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
   .wic-picker-split .wic-picker-rail { flex-direction: row; width: auto; overflow-x: auto; overflow-y: hidden; padding: 0 0 var(--space-2); margin: 0 0 var(--space-2); border-right: 0; border-bottom: 1px solid var(--line); }
   .wic-picker-split .wic-picker-tab { white-space: nowrap; }
 }
-.wic-picker-empty { margin: 0; padding: var(--space-2); font-family: var(--font-serif); font-style: italic; font-size: 15px; color: var(--ink-muted); }
+.wic-picker-empty { margin: 0; padding: var(--space-2); font-family: var(--font-serif); font-size: 15px; color: var(--ink); }
 
 /* Wide screens: the cut lettering and the headings grow with the width they own */
 @media (min-width: 1024px) {

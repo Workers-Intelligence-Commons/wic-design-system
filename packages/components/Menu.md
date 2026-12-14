@@ -1,0 +1,3 @@
+# Menu
+
+What a card, a room or a page offers besides its one action, in words, behind three dots, so that nothing useful only sometimes stays a bare icon. The consumer provides `label` (the button's tooltip and the menu's name, such as "More for Garden"), `icon` (the three dots of wic-icons) and `items`, each with a `label`, an `onSelect` and optionally `danger`, or `children` to draw rows that are not plain choices with `MenuRows`, `MenuRow` and `MenuRule`. Each row is at least 44px high. A choice that destroys stands last, after a rule, in red-ink, so that a hand aiming at another row cannot reach it: with `items` the menu puts it there itself. Choosing a row closes the menu.

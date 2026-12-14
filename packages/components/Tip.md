@@ -1,0 +1,3 @@
+# Tip
+
+The words of an element, a scrap of ink shown on hover with a mouse and on keyboard focus, never on a touch screen's leftover hover. IconButton and IconLink carry one; any other element can, by taking the classes `wic-tipped` and `wic-tip-<side>` (`up`, `down`, `left` or `right`) and holding a `Tip` whose `children` are its words. A Tip is hidden from screen readers, so its element needs the same words as its accessible name. Call `hushTips(document)` once for the page: Escape or a click then hides the tooltip that focus shows, as WCAG 1.4.13 asks, until a key moves the focus again. An element that is expanded shows no tooltip, since what it opened already says what it is. A tooltip says a few words; anything longer belongs on the page.

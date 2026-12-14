@@ -24,7 +24,7 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 - Readability comes before swing. Whatever someone must read to understand or act (headings, buttons, badges, labels, paragraphs) is set in a plain, steady face, level on its line. The funk lives in shapes, colour and one big slogan, never in the text people read.
 - Gothic: Libre Franklin, extra bold and bold, the American gothic of 1960s posters and title credits, for `heading`, `title` and `cue` (buttons, badges, tape).
 - Cut lettering: Barriecito, letters that look cut from paper, only for `poster` and `headline`: the one title at the top of a page (a Slogan or a PageTitle) and the name on a cover, always 56px or larger, always with the plain text available (the Slogan component sets an `aria-label`).
-- Liner notes: Libre Caslon Text for reading (`lead`, `body` at 18px, `small` for footers only) and its italic for short labels (`aside`, a few words at most, never a full sentence).
+- Liner notes: Libre Caslon Text for reading (`lead`, `body` at 18px, `small` for footers only) and its italic for short labels (`aside`, a few words at most, never a full sentence). A sentence that explains, such as a field's hint, an empty list or what a fold holds, is set in the reading face at the page's ink: grey italic reads as a placeholder or as disabled text.
 - Ledger: Courier Prime for values only (`ledger`: licenses, checksums, revisions, paths), never for paragraphs.
 - All four are OFL-licensed and ship as files under `packages/tokens/fonts/`; no font service is needed.
 
@@ -34,6 +34,7 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 - A kicker is optional. Put one above a heading only when it adds a fact the heading does not give: who speaks, which rule, how many. A kicker that rewords its heading is left out, and most section headings have none.
 - Every page gives the eye something to land on before the paragraphs: its title, then at least one of a Stats row, a set of Sheets, a Notice or a list in `order`. A page of paragraphs under headings alone is a wall.
 - A long page that readers scan for one part opens with a Contents.
+- A screen of an app has exactly one place where the eye goes first, and it is what the person most likely came to do. It alone carries the strongest weight: the largest reading type of the screen, a strip of tape and the screen's only red-filled button, all on that one element. Everything else steps back, and the space around it stays empty.
 - On wide screens (1024px and up) the page title is set at 104px, a slogan's words at 96px and 120px, section headings at 40px and body text at 20px. The page takes the width and paragraphs keep their reading measure.
 - Two columns only when each side is a different thing read alongside the other: a statement and its caveat, a Contents and the text it lists, parallel Sheets. One flow of text is never split across columns, and a heading never sits beside its own text.
 
@@ -45,15 +46,20 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 - Nothing is rounded: buttons, badges, notices and cards are clipped with slightly irregular edges. Text is never rotated beyond `tilt-1`, and only on a badge of one or two words. Only inputs take `radius-1`.
 - No soft shadows. `shadow-misprint` is a sheet lifted off the wall, on hover only.
 - Space generously: `space-12` around slogans and between sections; `space-4` inside cards.
+- Scrolling is vertical only. Each range of widths has one layout, and long code, paths and tables wrap or reflow into rows instead of scrolling sideways.
 
 ## Focus and states
 
 - Keyboard focus: a solid 3px `ink` outline, 3px off the element, over 3:1 on every surface in both themes.
+- Every click target is at least 44 by 44px, icon buttons and rows of a menu included.
 - Hover: buttons and source cards lift by 2px and cast `shadow-misprint`. A quiet button only lifts: it has no sheet, and a shadow on bare letters would hurt reading. Disabled: `ink-muted`, struck through.
 
 ## Shown or hidden, passing or blocking
 
 - What is useful only sometimes is an icon alone: statistics, reasoning, identifiers, advanced settings. Its details open on hover, focus or click, and whatever a hover shows is also reachable by tap and by keyboard. What is useful on most visits is shown.
+- A tooltip shows on hover with a mouse and on keyboard focus. Escape or a click hides the one focus shows, and it never leaves the screen: near an edge it opens toward the room there is.
+- What something offers besides its one action waits in one menu of words behind three dots, never in a row of bare icons. A choice that destroys stands last in it, after a rule, in red-ink.
+- A section with nothing in it opens its one action instead of folding it away. A fold holds what only some people need, never the next step.
 - Passing messages are toasts: a confirmation, an error that fixes itself, a notice. A blocking message, one the reader must act on to go on, stays on screen where they act.
 
 ## Motion: pasted, then lifted
@@ -101,6 +107,7 @@ The repository is a Bun workspace. `bun install` at the root installs it, `bun r
 - `packages/components` (`@workers-intelligence-commons/components`): React 19 components, each described in a guideline file beside the package manifest.
   - For pages: `Button`, `ButtonLink`, `Badge`, `Slogan`, `PageTitle`, `SectionHeading`, `Notice`, `Stats`, `Contents`, `SourceCard`, `Sheet`, `Poster`, `Dialog` and `Mark`.
   - For forms: `TextInput`, `TextArea`, `Select`, `Picker`, `Checkbox` and `Switch`, and for credentials `AccountField`, `CurrentPasswordField`, `NewPasswordField` and `SecretField`.
+  - For the screens of an app: `IconButton`, `IconLink`, `Tip`, `Popover` and `Menu`.
   - For conversations with a model: `MessageList`, `Message`, `Composer`, `ConversationList`, `ConversationItem`, `BranchSwitcher`, `ToolCall`, `Question`, `Status` and `Skeleton`.
   - The package exports the components as ES modules with their types, and `styles.css` for their styles.
   - `global.js` is the same components for a page without a bundler: it reads React from `window.React` and sets `window.WIC`.

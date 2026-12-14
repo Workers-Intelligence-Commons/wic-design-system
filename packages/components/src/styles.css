@@ -291,6 +291,40 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-picker-active::before { content: ""; position: absolute; inset: 1px 0; z-index: -1; background: var(--line); clip-path: polygon(0 10%, 100% 0, 99% 100%, 1% 90%); }
 .wic-picker-option[aria-selected="true"] { color: var(--on-ochre); }
 .wic-picker-option[aria-selected="true"]::before { content: ""; position: absolute; inset: 1px 0; z-index: -1; background: var(--ochre); clip-path: polygon(0 10%, 100% 0, 98% 100%, 1% 90%); }
+/* IconButton and IconLink: an icon alone, 44px square at least, with its words in a Tip. */
+.wic-ib { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-width: 44px; height: 44px; padding: 0 var(--space-2); box-sizing: border-box; border: 0; background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; flex-shrink: 0; transition: transform var(--motion-quick) var(--ease-paste); }
+.wic-ib:hover { transform: translateY(-1px); }
+.wic-ib:disabled, .wic-ib[aria-disabled="true"] { color: var(--ink-muted); opacity: .4; cursor: not-allowed; transform: none; }
+.wic-ib-on { background: var(--ink); color: var(--paper); }
+.wic-ib-word, .wic-ib-count { font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; color: inherit; }
+.wic-ib-count { font-size: 13px; }
+
+/* Tip: the words of an element, a scrap of ink shown on hover with a mouse and on keyboard focus.
+   A touch screen keeps the hover after a tap, so hover shows it only with a mouse; hushTips hides
+   the one focus shows after Escape or a click. An expanded element already shows what it names. */
+.wic-tip { position: absolute; z-index: 40; display: none; width: max-content; max-width: 280px; padding: var(--space-1) var(--space-2); background: var(--ink); color: var(--paper); font-family: var(--font-gothic); font-weight: 700; font-size: 13px; line-height: 18px; text-align: left; white-space: normal; pointer-events: none; clip-path: polygon(0 4%, 100% 0, 99% 100%, 1% 96%); }
+:root:not(.wic-tips-hushed) .wic-tipped:focus-visible > .wic-tip { display: block; }
+@media (hover: hover) { .wic-tipped:hover > .wic-tip { display: block; } }
+.wic-tipped[aria-expanded="true"] > .wic-tip { display: none; }
+.wic-tip-up > .wic-tip { bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
+.wic-tip-down > .wic-tip { top: calc(100% + 6px); left: 50%; transform: translateX(-50%); }
+.wic-tip-left > .wic-tip { right: calc(100% + 6px); top: 50%; transform: translateY(-50%); }
+.wic-tip-right > .wic-tip { left: calc(100% + 6px); top: 50%; transform: translateY(-50%); }
+
+/* Popover: a small sheet pasted beside its button, placed on the screen so nothing around it clips it. */
+.wic-pop-anchor { position: relative; display: inline-flex; align-items: center; }
+.wic-pop { position: fixed; top: 0; left: 0; z-index: 50; min-width: 220px; max-width: min(360px, calc(100vw - 24px)); padding: var(--space-3); box-sizing: border-box; background: var(--paper-raised); border: 2px solid var(--ink); animation: wic-paste var(--motion-paste) var(--ease-paste) both; }
+
+/* Menu: rows of words, 44px high; what destroys stands last, after a rule, in red-ink. */
+.wic-menu { display: flex; flex-direction: column; gap: var(--space-2); }
+.wic-menu-item { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-2); border: 0; background: transparent; text-align: left; cursor: pointer; font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; color: var(--ink); }
+.wic-menu-item > * { font: inherit; color: inherit; }
+.wic-menu-item:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.wic-menu-item[aria-pressed="true"] { background: var(--ochre); color: var(--on-ochre); }
+.wic-menu-item:disabled { color: var(--ink-muted); cursor: not-allowed; text-decoration: line-through; }
+.wic-menu-rule { height: 2px; margin: var(--space-1) 0; background: var(--line-strong); }
+.wic-menu-danger { color: var(--red-ink); }
+
 @media (max-width: 560px) {
   .wic-picker-split .wic-picker-body { flex-direction: column; }
   .wic-picker-split .wic-picker-rail { flex-direction: row; width: auto; overflow-x: auto; overflow-y: hidden; padding: 0 0 var(--space-2); margin: 0 0 var(--space-2); border-right: 0; border-bottom: 1px solid var(--line); }
@@ -317,7 +351,7 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
   .wic-stat-value { font-size: 36px; line-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wic-btn, .wic-source, .wic-dialog, .wic-dialog::backdrop, .wic-picker-panel, .wic-switch-track, .wic-switch-track::before, .wic-message-details, .wic-tool::details-content { transition: none; }
-  .wic-btn:hover, .wic-btn:active:not(:disabled), .wic-source:hover { transform: none; }
-  .wic-message-cursor, .wic-skeleton-line, .wic-status-running > span[aria-hidden], .wic-enter, .wic-poster, .wic-picker-tab::before, .wic-conversation-current .wic-conversation-link::before { animation: none; }
+  .wic-btn, .wic-ib, .wic-source, .wic-dialog, .wic-dialog::backdrop, .wic-picker-panel, .wic-switch-track, .wic-switch-track::before, .wic-message-details, .wic-tool::details-content { transition: none; }
+  .wic-btn:hover, .wic-btn:active:not(:disabled), .wic-ib:hover, .wic-source:hover { transform: none; }
+  .wic-pop, .wic-message-cursor, .wic-skeleton-line, .wic-status-running > span[aria-hidden], .wic-enter, .wic-poster, .wic-picker-tab::before, .wic-conversation-current .wic-conversation-link::before { animation: none; }
 }

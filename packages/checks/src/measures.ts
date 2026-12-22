@@ -24,7 +24,10 @@ export type Measures = {
   readonly sideways: () => string[];
   /** Every click target is at least 44 by 44 pixels. */
   readonly targets: () => string[];
-  /** Cut lettering is only for the page's title and a cover, at 56px or more unless a word would not fit. */
+  /**
+   * Cut lettering is only for the page's title and a cover, at 56px or more, 36px or more on a
+   * narrow screen (560px or less), unless a word would not fit.
+   */
   readonly cutLettering: () => string[];
   /** One `h1`, and headings never skip a level. */
   readonly headings: () => string[];
@@ -192,7 +195,9 @@ export function installMeasures(options: MeasureOptions = {}): void {
         continue;
       }
       const size = parseFloat(style.fontSize);
-      if (size >= 55.5) continue;
+      // A narrow screen lets a short title keep to one line at a smaller size.
+      const least = window.innerWidth <= 560 ? 36 : 56;
+      if (size >= least - 0.5) continue;
       // Smaller is allowed only when the widest word fills its column.
       const word = parseFloat(style.getPropertyValue("--wic-word"));
       // The column is the box the lettering's size is measured against: its nearest size container.
@@ -201,7 +206,7 @@ export function installMeasures(options: MeasureOptions = {}): void {
       const pad = box ? getComputedStyle(box) : null;
       const column = box && pad ? box.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight) : 0;
       if (!(word > 0 && Math.abs(size * word - column) < column * 0.03 + 2))
-        problems.push(`${describe(element)} is set in cut lettering at ${Math.round(size)}px, under 56px, though its words fit`);
+        problems.push(`${describe(element)} is set in cut lettering at ${Math.round(size)}px, under ${least}px, though its words fit`);
     }
     return problems;
   };
@@ -275,7 +280,11 @@ export function installMeasures(options: MeasureOptions = {}): void {
   /** The ground a text sits on: the first fill found going out from it, a cut sheet's included. */
   const ground = (element: Element): [number, number, number, number] | null => {
     for (let at: Element | null = element; at; at = at.parentElement) {
-      for (const pseudo of ["::before", "::after"]) {
+      // The sheet painted last is the one seen: the higher of the two, and `::after` when level.
+      // The other is often the shadow of a cut sheet, in another ink.
+      const height = (pseudo: string) => parseInt(getComputedStyle(at!, pseudo).zIndex, 10) || 0;
+      const sheets = height("::before") > height("::after") ? ["::before", "::after"] : ["::after", "::before"];
+      for (const pseudo of sheets) {
         const fill = rgba(getComputedStyle(at, pseudo).backgroundColor);
         if (fill && fill[3] > 0.9 && covers(at, pseudo)) return fill;
       }

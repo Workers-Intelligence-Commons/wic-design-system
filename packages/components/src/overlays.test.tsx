@@ -68,9 +68,23 @@ describe("Popover", () => {
     expect(at.top + sheet.height).toBe(784);
   });
 
-  test("stays inside the window when its side has no room", () => {
-    expect(placeOf("above", { left: 1300, top: 40, width: 44, height: 44 }, sheet, window)).toEqual({ left: 1366 - 240 - 8, top: 8 });
-    expect(placeOf("below-end", { left: 4, top: 760, width: 44, height: 44 }, sheet, window)).toEqual({ left: 8, top: 800 - 200 - 8 });
+  test("opens on the other side when only that one has the room", () => {
+    const up = placeOf("above", { left: 1300, top: 40, width: 44, height: 44 }, sheet, window);
+    expect(up).toMatchObject({ left: 1366 - 240 - 8, top: 40 + 44 + 8 });
+    const down = placeOf("below-end", { left: 4, top: 740, width: 44, height: 44 }, sheet, window);
+    expect(down.left).toBe(8);
+    expect(down.top + sheet.height).toBe(740 - 8);
+  });
+
+  test("a sheet longer than both sides takes the roomier one and its height, clear of its button", () => {
+    for (const side of ["above", "below", "below-end", "right"] as const)
+      for (const top of [8, 200, 420, 700]) {
+        const button = { left: 300, top, width: 44, height: 44 };
+        const at = placeOf(side, button, { width: 240, height: 3000 }, window);
+        expect(at.top).toBeGreaterThanOrEqual(8);
+        expect(at.top + at.height).toBeLessThanOrEqual(window.height - 8);
+        if (side !== "right") expect(at.top >= top + 44 + 8 || at.top + at.height <= top - 8).toBe(true);
+      }
   });
 
   test("shows only its button while closed", () => {

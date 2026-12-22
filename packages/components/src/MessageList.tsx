@@ -3,6 +3,11 @@ import { type ReactNode, useLayoutEffect, useRef } from "react";
 export interface MessageListProps {
   /** The accessible name of the log; "Messages" by default. */
   label?: string | undefined;
+  /**
+   * Whether the list keeps its end in view by itself; `false` for a page that decides what stays in
+   * view.
+   */
+  follow?: boolean | undefined;
   /** The Messages. */
   children: ReactNode;
 }
@@ -17,7 +22,7 @@ const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(pre
  * at its end, and follows its end while a reply streams unless the reader has scrolled up. It glides
  * there, or jumps when the reader asks for reduced motion.
  */
-export function MessageList({ label = "Messages", children }: MessageListProps) {
+export function MessageList({ label = "Messages", follow = true, children }: MessageListProps) {
   const ref = useRef<HTMLDivElement>(null);
   const atBottom = useRef(true);
   const lastTop = useRef(0);
@@ -27,7 +32,7 @@ export function MessageList({ label = "Messages", children }: MessageListProps) 
   // following ones glide there.
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el || !atBottom.current) return;
+    if (!el || !follow || !atBottom.current) return;
     const top = el.scrollHeight - el.clientHeight;
     if (!shown.current || reducedMotion() || typeof el.scrollTo !== "function") el.scrollTop = top;
     else if (top - el.scrollTop > 1) el.scrollTo({ top, behavior: "smooth" });

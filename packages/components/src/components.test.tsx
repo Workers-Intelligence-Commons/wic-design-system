@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AccountField, Badge, BranchSwitcher, ButtonLink, Checkbox, CurrentPasswordField, Dialog, groupOptions, NewPasswordField, SecretField, ConversationItem, Mark, Message, Notice, PageTitle, Question, SectionHeading, Slogan, Stats, Contents, SourceCard, Status, TextInput, ToolCall } from "./index.ts";
+import { AccountField, Badge, BranchSwitcher, Button, ButtonLink, Checkbox, CurrentPasswordField, Dialog, groupOptions, NewPasswordField, SecretField, ConversationItem, Mark, Message, Notice, PageTitle, Question, SectionHeading, Slogan, Stats, Contents, SourceCard, Status, Step, TextInput, ToolCall, Work } from "./index.ts";
 
 const html = (node: React.ReactNode) => renderToStaticMarkup(node);
 
@@ -41,6 +41,16 @@ describe("Notice", () => {
   test("is labelled honest status unless titled otherwise", () => {
     expect(html(<Notice>No checkpoint is published yet.</Notice>)).toContain(">honest status</span>");
     expect(html(<Notice title="draft">Placeholders remain.</Notice>)).toContain(">draft</span>");
+  });
+});
+
+describe("Button", () => {
+  test("busy, it says so, keeps the focus it holds by staying enabled, and takes no press", () => {
+    const out = html(<Button label="Save" busy disabled onClick={() => {}} />);
+    expect(out).toContain('aria-busy="true"');
+    expect(out).toContain('aria-disabled="true"');
+    expect(out).not.toContain(" disabled");
+    expect(html(<Button label="Save" disabled />)).toContain(" disabled");
   });
 });
 
@@ -134,6 +144,36 @@ describe("ToolCall and Status", () => {
     expect(html(<ToolCall name="read_file" state="awaiting_approval" />)).toContain('<span aria-hidden="true">○</span>awaiting approval');
     expect(html(<ToolCall name="read_file" state="error" />)).toContain('<span aria-hidden="true">✕</span>error');
     expect(html(<Status kind="offline">server offline</Status>)).toContain('<span aria-hidden="true">✕</span>server offline');
+  });
+});
+
+describe("Work", () => {
+  const work = (props: Partial<Parameters<typeof Work>[0]>) =>
+    html(
+      <Work speaker="Basil" title="Worked for 2 min" open={false} onToggle={() => {}} {...props}>
+        <Step icon="" title="Searched" note="nothing found" failed open={false} onToggle={() => {}}>
+          the whole answer
+        </Step>
+      </Work>,
+    );
+
+  test("hides its steps while closed, never what went wrong", () => {
+    const closed = work({ alert: "1 step failed" });
+    expect(closed).toContain('aria-expanded="false"');
+    expect(closed).toContain("1 step failed");
+    expect(closed).not.toContain("Searched");
+    expect(work({ open: true })).toContain("Searched");
+  });
+
+  test("draws the whole of a step only once it is open, and says that it failed", () => {
+    const out = work({ open: true });
+    expect(out).not.toContain("the whole answer");
+    expect(out).toContain(">, failed</span>");
+  });
+
+  test("reads aloud what happens only while it goes on", () => {
+    expect(work({ running: true, title: "Thinking" })).toContain('role="status">Thinking</span>');
+    expect(work({})).not.toContain('role="status"');
   });
 });
 

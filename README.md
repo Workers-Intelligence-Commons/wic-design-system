@@ -23,14 +23,14 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 
 - Readability comes before swing. Whatever someone must read to understand or act (headings, buttons, badges, labels, paragraphs) is set in a plain, steady face, level on its line. The funk lives in shapes, colour and one big slogan, never in the text people read.
 - Gothic: Libre Franklin, extra bold and bold, the American gothic of 1960s posters and title credits, for `heading`, `title` and `cue` (buttons, badges, tape).
-- Cut lettering: Barriecito, letters that look cut from paper, only for `poster` and `headline`: the one title at the top of a page (a Slogan or a PageTitle) and the name on a cover, 56px or larger, smaller only when its widest word would not fit its column, always with the plain text available (the Slogan component sets an `aria-label`).
+- Cut lettering: Barriecito, letters that look cut from paper, only for `poster` and `headline`: the one title at the top of a page (a Slogan or a PageTitle) and the name on a cover, 56px or larger on a wide screen and 36px or larger on a narrow one (560px or less), so that a short title keeps to one line there, smaller only when its widest word would not fit its column, always with the plain text available (the Slogan component sets an `aria-label`).
 - Liner notes: Libre Caslon Text for reading (`lead`, `body` at 18px, `small` for footers only) and its italic for short labels (`aside`, a few words at most, never a full sentence). A sentence that explains, such as a field's hint, an empty list or what a fold holds, is set in the reading face at the page's ink: grey italic reads as a placeholder or as disabled text.
 - Ledger: Courier Prime for values only (`ledger`: licenses, checksums, revisions, paths), never for paragraphs.
 - All four are OFL-licensed and ship as files under `packages/tokens/fonts/`; no font service is needed.
 
 ## Hierarchy: where the eye lands
 
-- A page has three levels of heading and they never look alike: the page's title (`h1`, a Slogan or a PageTitle in cut lettering, 56px and up), section headings (`h2`, `heading`, 32px) and parts of a section (`h3`, `title`, 24px). Body text is 18px.
+- A page has three levels of heading and they never look alike: the page's title (`h1`, a Slogan or a PageTitle in cut lettering, 56px and up, 36px and up on a narrow screen), section headings (`h2`, `heading`, 32px) and parts of a section (`h3`, `title`, 24px). Body text is 18px.
 - A kicker is optional. Put one above a heading only when it adds a fact the heading does not give: who speaks, which rule, how many. A kicker that rewords its heading is left out, and most section headings have none.
 - Every page gives the eye something to land on before the paragraphs: its title, then at least one of a Stats row, a set of Sheets, a Notice or a list in `order`. A page of paragraphs under headings alone is a wall. An article, such as a piece of news, is read from start to end like a letter and is not a wall.
 - The numbers of a numbered list take turns in red and ink, so that one item reads apart from the next. A list that leads to numbered sections stands apart from the first of them, so that its numbers are not read as theirs.
@@ -53,7 +53,9 @@ Workers' Intelligence Commons holds intelligence as a means of production, in co
 
 - Keyboard focus: a solid 3px `ink` outline, 3px off the element, over 3:1 on every surface in both themes.
 - Every click target is at least 44 by 44px, icon buttons and rows of a menu included.
-- Hover: buttons and source cards lift by 2px and cast `shadow-misprint`. A quiet button only lifts: it has no sheet, and a shadow on bare letters would hurt reading. Disabled: `ink-muted`, struck through.
+- Hover: buttons and source cards lift by 2px and cast `shadow-misprint`. A quiet button only lifts: it has no sheet, and a shadow on bare letters would hurt reading. A row of words, such as a choice of a menu, underlines its words. Pressed: everything that can be pressed shows it took the press, for a hand that is not sure. A sheet goes back flat and 1px down, and an icon or a row takes a ground of `ink` at 14%. Disabled: `ink-muted` on a pale sheet that stays in its place, never struck through, which reads as removed.
+- Busy: a control whose work is under way keeps its ink, its place and the focus, takes no second press, and runs a strip of `ink` along its foot once the work lasts longer than 150ms. Only the control that was pressed is busy; the others that would answer the same thing are disabled meanwhile.
+- Names and sentences written by people wrap inside their place, however long. Only a name in a list that leads to it may end in an ellipsis.
 
 ## Shown or hidden, passing or blocking
 
@@ -108,6 +110,7 @@ The components' types hold the rules about their texts, lists and sizes. A text 
 - A cut sheet of paper. Its label is one action in one to four words, verb first, such as "Propose a source".
 - `primary` is red and appears at most once per view, for what the page is for. `ink` is for a strong secondary action. `quiet` is for everything else.
 - A button that shows only an icon needs an accessible name.
+- While what it was pressed for is under way, it is `busy`, not `disabled`, which would say that the press was refused and lose the focus.
 
 ### ButtonLink
 
@@ -183,6 +186,8 @@ The components' types hold the rules about their texts, lists and sizes. A text 
 - A sheet of `paper-raised` under the ink strip of a Sheet, with the page behind it laid under a screen of paper. Its title is in the gothic `title`.
 - Centred, the sheet is at most 720px wide.
 - The side placement is for navigation, such as a ConversationList.
+- Its close button keeps its words on one line, and a long title wraps beside it.
+- Closed or removed while open, it gives the focus back to what opened it.
 
 ### Mark
 
@@ -198,7 +203,7 @@ The components' types hold the rules about their texts, lists and sizes. A text 
 - A Switch is for a setting that takes effect at once, without a form to submit.
 - Write labels as nouns, such as "API key".
 - Write a placeholder as an example value.
-- Write an error as a plain sentence that says what to change.
+- Write an error as a plain sentence that says what to change, on the field it is about.
 
 ### Picker
 
@@ -227,14 +232,18 @@ The components' types hold the rules about their texts, lists and sizes. A text 
 
 - A small sheet of `paper-raised` pasted beside the button that names it.
 - It holds a short menu or a few lines. A task that needs a form is a Dialog.
+- It stays inside the window: it opens toward the side with room, and one taller than that room scrolls.
+- It opens in the browser's top layer, so nothing around its button moves, cuts or covers it. Anything else that floats is measured from the window only while no box around it has a transform, a filter or a containment.
 
 ### Menu
 
 - Its rows and the place of a choice that destroys follow Shown or hidden. The destructive choice stands apart so that a hand aiming at another row cannot reach it.
+- A menu that picks one among several marks the one in use with `aria-current`, and opens on it.
 
 ### Message and MessageList
 
 - The person's words are set on a raised scrap pasted to the right. The model's reply is printed on the page behind a rule of ink. Each is under its lowercase italic label.
+- Where a figure or the place already says who wrote, `labelHidden` keeps the label for screen readers alone.
 - A message being written ends with a red cursor. An interrupted or failed message says so with its glyph and word.
 
 ### Composer
@@ -259,6 +268,15 @@ The components' types hold the rules about their texts, lists and sizes. A text 
 ### ToolCall
 
 - A folded slip: the tool's name typewritten, its state in a word and its glyph, and a short italic note while it runs.
+
+### Turn, Work and Step
+
+- A Turn sets the figure of who speaks in a column of its own, beside what it did and said. The figure replaces the written name and the rule of ink.
+- A Work is one line: how long it took in bold, what it did in muted serif, and what went wrong in `red-ink`, which shows whether the line is open or not. It opens onto its steps, hung on a rule in the order they happened.
+- Each Step opens on its own, down to what was sent and received, typed in an Exchange, or to what was thought, in a Thought. What was said on the way is a StepText, at its place among the steps.
+- What waits for the reader never goes inside a Work: it stands after it.
+- While the work goes on, its title says what happens now, read aloud at each change, with the button that stops it beside the line.
+- The line of an open Work stays at the top of what scrolls while its steps pass under it, so the way to close or stop a long work is always in sight.
 
 ### Question
 
@@ -288,7 +306,7 @@ The repository is a Bun workspace. `bun install` at the root installs it, `bun r
   - For pages: `Button`, `ButtonLink`, `Badge`, `Slogan`, `PageTitle`, `SectionHeading`, `Notice`, `Stats`, `Contents`, `SourceCard`, `Sheet`, `Poster`, `Dialog` and `Mark`.
   - For forms: `TextInput`, `TextArea`, `Select`, `Picker`, `Checkbox` and `Switch`, and for credentials `AccountField`, `CurrentPasswordField`, `NewPasswordField` and `SecretField`.
   - For the screens of an app: `IconButton`, `IconLink`, `Tip`, `Popover` and `Menu`.
-  - For conversations with a model: `MessageList`, `Message`, `Composer`, `ConversationList`, `ConversationItem`, `BranchSwitcher`, `ToolCall`, `Question`, `Status` and `Skeleton`.
+  - For conversations with a model: `MessageList`, `Message`, `Composer`, `ConversationList`, `ConversationItem`, `BranchSwitcher`, `ToolCall`, `Turn`, `Work`, `Step`, `StepText`, `Thought`, `Exchange`, `Question`, `Status` and `Skeleton`.
   - The package exports the components as ES modules with their types, and `styles.css` for their styles.
   - `global.js` is the same components for a page without a bundler: it reads React from `window.React` and sets `window.WIC`.
   - The `Mark` drawings are generated from `packages/brand/marks` at build time.

@@ -1,4 +1,4 @@
-import { type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useId, useRef } from "react";
+import { type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useId, useLayoutEffect, useRef } from "react";
 import { Button } from "./Button.tsx";
 import { cx } from "./cx.ts";
 
@@ -33,6 +33,15 @@ export function Dialog({ open, onClose, title, placement = "center", closeLabel 
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
   }, [open]);
+
+  // A dialog the consumer takes away while it is open closes first, so that the browser gives the
+  // focus back to what opened it.
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    return () => {
+      if (dialog?.open) dialog.close();
+    };
+  }, []);
 
   // Escape: the consumer closes, so that its state and the dialog never disagree.
   const onCancel = (event: SyntheticEvent<HTMLDialogElement>) => {

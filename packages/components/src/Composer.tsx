@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 import { Button } from "./Button.tsx";
 
 export interface ComposerProps {
@@ -30,19 +30,23 @@ export interface ComposerProps {
 
 /**
  * The box where a person writes the next message. Enter sends and Shift+Enter adds a line. The send
- * button is disabled while the text is empty or a send is under way.
+ * button is disabled while the text is empty, and busy while a send is under way. Sending gives the
+ * focus back to the box, and keeps what the person writes meanwhile.
  */
 export function Composer({ onSend, running = false, onStop, onCancel, label = "Message", placeholder, defaultValue = "", sendLabel = "Send", tools }: ComposerProps) {
   const [text, setText] = useState(defaultValue);
   const [sending, setSending] = useState(false);
+  const field = useRef<HTMLTextAreaElement>(null);
 
   async function submit() {
     const value = text.trim();
     if (!value || sending) return;
     setSending(true);
+    field.current?.focus({ preventScroll: true });
     try {
       await onSend(value);
-      setText("");
+      // What was written while it was sent is the start of the next message.
+      setText((now) => (now.startsWith(text) ? now.slice(text.length).trimStart() : now));
     } finally {
       setSending(false);
     }
@@ -64,7 +68,7 @@ export function Composer({ onSend, running = false, onStop, onCancel, label = "M
       }}
     >
       <div className="wic-composer-box">
-      <textarea className="wic-composer-field" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} placeholder={placeholder} rows={2} aria-label={label} />
+      <textarea ref={field} className="wic-composer-field" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} placeholder={placeholder} rows={2} aria-label={label} />
       <div className="wic-composer-actions">
         {tools}
         <span className="wic-composer-hint">Enter sends, Shift+Enter adds a line</span>
@@ -74,7 +78,7 @@ export function Composer({ onSend, running = false, onStop, onCancel, label = "M
         {running && onStop && (
           <Button variant="ink" onClick={() => void onStop()} label="Stop" />
         )}
-        <Button type="submit" variant="primary" disabled={sending || !text.trim()} label={sendLabel} />
+        <Button type="submit" variant="primary" busy={sending} disabled={!text.trim()} label={sendLabel} />
       </div>
       </div>
     </form>

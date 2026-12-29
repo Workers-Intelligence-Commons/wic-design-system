@@ -1,4 +1,5 @@
 import type { FormEvent, ReactNode } from "react";
+import { useComponentWords } from "./words.ts";
 
 export interface QuestionProps {
   /** The question. */
@@ -14,10 +15,11 @@ export interface QuestionProps {
 }
 
 /** A sheet handed to the person when the conversation needs their answer before it goes on: an approval, a choice, a short form. */
-export function Question({ question, from = "a question for you", onSubmit, actions, children }: QuestionProps) {
+export function Question({ question, from, onSubmit, actions, children }: QuestionProps) {
+  const words = useComponentWords();
   const body = (
     <>
-      <span className="wic-question-label">{from}</span>
+      <span className="wic-question-label">{from ?? words.question}</span>
       <p className="wic-question-text">{question}</p>
       {children}
       {actions && <div className="wic-question-actions">{actions}</div>}

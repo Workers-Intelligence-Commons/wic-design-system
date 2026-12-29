@@ -1,4 +1,5 @@
 import { type ReactNode, useLayoutEffect, useRef } from "react";
+import { useComponentWords } from "./words.ts";
 
 export interface MessageListProps {
   /** The accessible name of the log; "Messages" by default. */
@@ -22,7 +23,8 @@ const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(pre
  * at its end, and follows its end while a reply streams unless the reader has scrolled up. It glides
  * there, or jumps when the reader asks for reduced motion.
  */
-export function MessageList({ label = "Messages", follow = true, children }: MessageListProps) {
+export function MessageList({ label, follow = true, children }: MessageListProps) {
+  const words = useComponentWords();
   const ref = useRef<HTMLDivElement>(null);
   const atBottom = useRef(true);
   const lastTop = useRef(0);
@@ -43,7 +45,7 @@ export function MessageList({ label = "Messages", follow = true, children }: Mes
       ref={ref}
       className="wic-messages"
       role="log"
-      aria-label={label}
+      aria-label={label ?? words.messages}
       tabIndex={0}
       onScroll={(e) => {
         const el = e.currentTarget;

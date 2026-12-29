@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "./cx.ts";
+import { useComponentWords } from "./words.ts";
 
 export interface TurnProps {
   /** The figure of who speaks, such as an avatar, in a column of its own; without it the column goes too. */
@@ -120,6 +121,7 @@ export interface StepProps {
 
 /** One step of a Work, which opens on its own. */
 export function Step({ icon, title, note, failed = false, entering = false, open, onToggle, children }: StepProps) {
+  const words = useComponentWords();
   const id = useId();
   return (
     <li className={cx("wic-step", failed && "wic-step-failed", entering && "wic-enter")}>
@@ -129,7 +131,7 @@ export function Step({ icon, title, note, failed = false, entering = false, open
         </span>
         <span className="wic-step-words">
           <span className="wic-step-title">{title}</span>
-          {failed && <span className="wic-unseen">, failed</span>}
+          {failed && <span className="wic-unseen">{words.stepFailed}</span>}
           {note && <span className="wic-step-note">{note}</span>}
         </span>
         <span className="wic-caret" aria-hidden="true" />

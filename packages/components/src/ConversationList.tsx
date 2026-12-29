@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cx } from "./cx.ts";
 import { Status } from "./Status.tsx";
+import { useComponentWords } from "./words.ts";
 
 export interface ConversationListProps {
   /** The accessible name of the navigation; "Conversations" by default. */
@@ -27,9 +28,10 @@ export interface ConversationItemProps {
 }
 
 /** The column of a person's conversations: a navigation landmark that holds ConversationItems. */
-export function ConversationList({ label = "Conversations", children }: ConversationListProps) {
+export function ConversationList({ label, children }: ConversationListProps) {
+  const words = useComponentWords();
   return (
-    <nav className="wic-conversations" aria-label={label}>
+    <nav className="wic-conversations" aria-label={label ?? words.conversations}>
       <ul>{children}</ul>
     </nav>
   );

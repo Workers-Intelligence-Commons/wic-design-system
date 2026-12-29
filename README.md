@@ -105,6 +105,8 @@ Each component below follows the general sections above. Its subsection holds on
 
 The components' types hold the rules about their texts, lists and sizes. A text written in the code, or in a copy object declared `as const`, that breaks one fails type checking with the rule's words, such as "Slogan: six words or fewer"; a text known only at run time is not checked. The `checks` package measures the rules that only a drawn page shows. A rule neither can hold, such as whether a slogan states a rule the project holds, is kept by reading this text.
 
+A component never writes a word in its own code, neither one that is seen nor one that only a screen reader says. Each comes from a prop or from `ComponentWordsContext`, through which an application gives all of them in the language of its page. The words in English stand in one place, `words.ts`, for those an application leaves out. The tests of the components refuse a word written anywhere else.
+
 ### Button
 
 - A cut sheet of paper. Its label is one action in one to four words, verb first, such as "Propose a source".

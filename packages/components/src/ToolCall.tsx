@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx.ts";
+import { type ComponentWords, useComponentWords } from "./words.ts";
 
 export type ToolCallState = "running" | "awaiting_approval" | "done" | "error";
 
@@ -13,15 +14,16 @@ export interface ToolCallProps {
   children?: ReactNode;
 }
 
-const STATE: Record<ToolCallState, { glyph: string; word: string }> = {
-  running: { glyph: "○", word: "running" },
-  awaiting_approval: { glyph: "○", word: "awaiting approval" },
-  done: { glyph: "■", word: "done" },
-  error: { glyph: "✕", word: "error" },
-};
+const STATE = {
+  running: { glyph: "○", word: "toolRunning" },
+  awaiting_approval: { glyph: "○", word: "toolAwaitingApproval" },
+  done: { glyph: "■", word: "toolDone" },
+  error: { glyph: "✕", word: "toolError" },
+} as const satisfies Record<ToolCallState, { glyph: string; word: keyof ComponentWords }>;
 
 /** One call a model made to a tool. It stays folded until the person opens it. */
 export function ToolCall({ name, state, progress, children }: ToolCallProps) {
+  const words = useComponentWords();
   const { glyph, word } = STATE[state];
   return (
     <details className={cx("wic-tool", `wic-tool-${state}`)}>
@@ -29,7 +31,7 @@ export function ToolCall({ name, state, progress, children }: ToolCallProps) {
         <span className="wic-tool-name">{name}</span>
         <span className="wic-tool-state">
           <span aria-hidden="true">{glyph}</span>
-          {word}
+          {words[word]}
         </span>
         {progress && <span className="wic-tool-progress">{progress}</span>}
       </summary>

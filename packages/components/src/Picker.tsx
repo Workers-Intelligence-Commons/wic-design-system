@@ -199,7 +199,7 @@ export function Picker({ label, options, value, onChange, placement = "below", p
             ref={input}
             className="wic-input wic-picker-filter wic-focus"
             role="combobox"
-            aria-label={`Filter: ${label}`}
+            aria-label={words.filterOf(label)}
             aria-expanded={open}
             aria-controls={`${id}-list`}
             aria-autocomplete="list"
@@ -215,7 +215,7 @@ export function Picker({ label, options, value, onChange, placement = "below", p
         )}
         <div className="wic-picker-body">
           {split && (
-            <div role="tablist" aria-label={`${label}: groups`} aria-orientation="vertical" className="wic-picker-rail">
+            <div role="tablist" aria-label={words.groupsOf(label)} aria-orientation="vertical" className="wic-picker-rail">
               {all.map((group) => (
                 <button
                   key={group.name ?? ""}

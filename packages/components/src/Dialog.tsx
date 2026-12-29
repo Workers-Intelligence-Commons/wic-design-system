@@ -1,6 +1,7 @@
 import { type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useId, useLayoutEffect, useRef } from "react";
 import { Button } from "./Button.tsx";
 import { cx } from "./cx.ts";
+import { useComponentWords } from "./words.ts";
 
 export interface DialogProps {
   /** Whether the dialog is shown. The consumer owns it. */
@@ -22,7 +23,8 @@ export interface DialogProps {
 }
 
 /** The browser's modal dialog: focus stays inside, the page behind is inert, and Escape closes it. */
-export function Dialog({ open, onClose, title, placement = "center", closeLabel = "Close", actions, children }: DialogProps) {
+export function Dialog({ open, onClose, title, placement = "center", closeLabel, actions, children }: DialogProps) {
+  const words = useComponentWords();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -62,7 +64,7 @@ export function Dialog({ open, onClose, title, placement = "center", closeLabel 
             {title}
           </h2>
           {actions}
-          <Button variant="quiet" onClick={onClose} label={closeLabel} />
+          <Button variant="quiet" onClick={onClose} label={closeLabel ?? words.close} />
         </header>
         <div className="wic-dialog-body">{children}</div>
       </div>

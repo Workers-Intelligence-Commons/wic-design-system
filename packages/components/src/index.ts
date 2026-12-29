@@ -30,3 +30,4 @@ export { Exchange, type ExchangeProps, Step, type StepProps, StepText, type Step
 export { Poster, type PosterProps } from "./Poster.tsx";
 export type { AtLeast24, Calm, InLowercase, ItemsBetween, WordCount, WordsBetween } from "./rules.ts";
 export { cutWidth, widestWord } from "./longest.ts";
+export { type ComponentWords, ComponentWordsContext } from "./words.ts";

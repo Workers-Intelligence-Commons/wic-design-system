@@ -1,5 +1,6 @@
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 import { Button } from "./Button.tsx";
+import { useComponentWords } from "./words.ts";
 
 export interface ComposerProps {
   /**
@@ -33,7 +34,8 @@ export interface ComposerProps {
  * button is disabled while the text is empty, and busy while a send is under way. Sending gives the
  * focus back to the box, and keeps what the person writes meanwhile.
  */
-export function Composer({ onSend, running = false, onStop, onCancel, label = "Message", placeholder, defaultValue = "", sendLabel = "Send", tools }: ComposerProps) {
+export function Composer({ onSend, running = false, onStop, onCancel, label, placeholder, defaultValue = "", sendLabel, tools }: ComposerProps) {
+  const words = useComponentWords();
   const [text, setText] = useState(defaultValue);
   const [sending, setSending] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null);
@@ -68,17 +70,17 @@ export function Composer({ onSend, running = false, onStop, onCancel, label = "M
       }}
     >
       <div className="wic-composer-box">
-      <textarea ref={field} className="wic-composer-field" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} placeholder={placeholder} rows={2} aria-label={label} />
+      <textarea ref={field} className="wic-composer-field" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} placeholder={placeholder} rows={2} aria-label={label ?? words.message} />
       <div className="wic-composer-actions">
         {tools}
-        <span className="wic-composer-hint">Enter sends, Shift+Enter adds a line</span>
+        <span className="wic-composer-hint">{words.composerHint}</span>
         {onCancel && (
-          <Button variant="quiet" onClick={onCancel} label="Cancel" />
+          <Button variant="quiet" onClick={onCancel} label={words.cancel} />
         )}
         {running && onStop && (
-          <Button variant="ink" onClick={() => void onStop()} label="Stop" />
+          <Button variant="ink" onClick={() => void onStop()} label={words.stop} />
         )}
-        <Button type="submit" variant="primary" busy={sending} disabled={!text.trim()} label={sendLabel} />
+        <Button type="submit" variant="primary" busy={sending} disabled={!text.trim()} label={sendLabel ?? words.send} />
       </div>
       </div>
     </form>

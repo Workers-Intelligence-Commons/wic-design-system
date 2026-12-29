@@ -1,3 +1,5 @@
+import { useComponentWords } from "./words.ts";
+
 export interface SkeletonProps {
   /** How many lines stand for the text; three by default. */
   lines?: number | undefined;
@@ -6,9 +8,10 @@ export interface SkeletonProps {
 }
 
 /** Stands where text is about to appear while it loads. */
-export function Skeleton({ lines = 3, label = "Loading" }: SkeletonProps) {
+export function Skeleton({ lines = 3, label }: SkeletonProps) {
+  const words = useComponentWords();
   return (
-    <div className="wic-skeleton" role="status" aria-label={label}>
+    <div className="wic-skeleton" role="status" aria-label={label ?? words.loading}>
       {Array.from({ length: lines }, (_, i) => (
         <span key={i} className="wic-skeleton-line" />
       ))}

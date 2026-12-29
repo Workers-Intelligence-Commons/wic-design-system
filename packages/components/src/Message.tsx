@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "./cx.ts";
+import { type ComponentWords, useComponentWords } from "./words.ts";
 
 export type MessageEnd = "interrupted" | "failed";
 
@@ -8,6 +9,8 @@ export interface MessageProps {
   from: "user" | "assistant";
   /** The label above the message; "you" or "assistant" by default. */
   label?: string | undefined;
+  /** The label is for screen readers alone: for when the place or a figure says who wrote it. */
+  labelHidden?: boolean | undefined;
   /** The message is still being written: it ends with a cursor and is marked busy. */
   streaming?: boolean | undefined;
   /** How an unfinished message ended, said with its glyph and word. */
@@ -26,14 +29,15 @@ export interface MessageProps {
   children: ReactNode;
 }
 
-const LABEL = { user: "you", assistant: "assistant" } as const;
-const END: Record<MessageEnd, { glyph: string; word: string }> = {
-  interrupted: { glyph: "○", word: "interrupted" },
-  failed: { glyph: "✕", word: "failed" },
-};
+const LABEL = { user: "you", assistant: "assistant" } as const satisfies Record<MessageProps["from"], keyof ComponentWords>;
+const END = {
+  interrupted: { glyph: "○", word: "messageInterrupted" },
+  failed: { glyph: "✕", word: "messageFailed" },
+} as const satisfies Record<MessageEnd, { glyph: string; word: keyof ComponentWords }>;
 
 /** One message of a conversation between a person and a model. */
-export function Message({ from, label = LABEL[from], streaming = false, end, actions, details, entering = false, children }: MessageProps) {
+export function Message({ from, label, labelHidden = false, streaming = false, end, actions, details, entering = false, children }: MessageProps) {
+  const words = useComponentWords();
   return (
     <article
       className={cx("wic-message", `wic-message-${from}`, end && `wic-message-${end}`, entering && "wic-enter")}
@@ -41,7 +45,7 @@ export function Message({ from, label = LABEL[from], streaming = false, end, act
       // A tap focuses the message, which shows its details on a touch screen; no stop for the Tab key.
       tabIndex={details ? -1 : undefined}
     >
-      <span className="wic-message-label">{label}</span>
+      <span className={labelHidden ? "wic-unseen" : "wic-message-label"}>{label ?? words[LABEL[from]]}</span>
       <div className="wic-message-body">
         {children}
         {streaming && <span className="wic-message-cursor" aria-hidden="true" />}
@@ -49,7 +53,7 @@ export function Message({ from, label = LABEL[from], streaming = false, end, act
       {end && (
         <p className="wic-message-end">
           <span aria-hidden="true">{END[end].glyph}</span>
-          {END[end].word}
+          {words[END[end].word]}
         </p>
       )}
       {(actions || details) && (

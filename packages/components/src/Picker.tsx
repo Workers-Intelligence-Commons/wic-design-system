@@ -1,5 +1,6 @@
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { cx } from "./cx.ts";
+import { useComponentWords } from "./words.ts";
 
 export interface PickerOption {
   value: string;
@@ -72,7 +73,8 @@ export function groupOptions(options: PickerOption[], filter: string): Group[] {
  * closes the panel and gives the focus back to the button. While the filter is empty, the left and
  * right arrows show the previous and the next group. A press outside closes the panel.
  */
-export function Picker({ label, options, value, onChange, placement = "below", placeholder = "Choose", disabled, groupIcon, filterable = options.length > 8 }: PickerProps) {
+export function Picker({ label, options, value, onChange, placement = "below", placeholder, disabled, groupIcon, filterable = options.length > 8 }: PickerProps) {
+  const words = useComponentWords();
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("");
   const [shownGroup, setShownGroup] = useState<string | undefined>(undefined);
@@ -184,12 +186,12 @@ export function Picker({ label, options, value, onChange, placement = "below", p
         className="wic-picker-button wic-focus"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${label}: ${current?.label ?? placeholder}`}
+        aria-label={`${label}: ${current?.label ?? placeholder ?? words.choose}`}
         disabled={disabled}
         onClick={() => (open ? close(false) : show())}
       >
         {current?.group !== undefined && groupIcon && <span className="wic-picker-icon">{groupIcon(current.group)}</span>}
-        <span className="wic-picker-current">{current?.label ?? placeholder}</span>
+        <span className="wic-picker-current">{current?.label ?? placeholder ?? words.choose}</span>
       </button>
       <div className={cx("wic-picker-panel", split && "wic-picker-split")} hidden={!open}>
         {filterable && (
@@ -197,12 +199,12 @@ export function Picker({ label, options, value, onChange, placement = "below", p
             ref={input}
             className="wic-input wic-picker-filter wic-focus"
             role="combobox"
-            aria-label={`Filter: ${label}`}
+            aria-label={words.filterOf(label)}
             aria-expanded={open}
             aria-controls={`${id}-list`}
             aria-autocomplete="list"
             aria-activedescendant={active ? `${id}-${activeIndex}` : undefined}
-            placeholder={split ? "Filter, or group/name" : "Filter"}
+            placeholder={split ? words.filterInGroups : words.filter}
             value={filter}
             onChange={(e) => {
               setFilter(e.target.value);
@@ -213,7 +215,7 @@ export function Picker({ label, options, value, onChange, placement = "below", p
         )}
         <div className="wic-picker-body">
           {split && (
-            <div role="tablist" aria-label={`${label}: groups`} aria-orientation="vertical" className="wic-picker-rail">
+            <div role="tablist" aria-label={words.groupsOf(label)} aria-orientation="vertical" className="wic-picker-rail">
               {all.map((group) => (
                 <button
                   key={group.name ?? ""}
@@ -227,7 +229,7 @@ export function Picker({ label, options, value, onChange, placement = "below", p
                   onClick={() => showGroup(group.name)}
                 >
                   {groupIcon && group.name !== undefined && <span className="wic-picker-icon">{groupIcon(group.name)}</span>}
-                  <span className="wic-picker-tab-name">{group.name ?? "Other"}</span>
+                  <span className="wic-picker-tab-name">{group.name ?? words.other}</span>
                   <span className="wic-picker-count">{group.options.length}</span>
                 </button>
               ))}
@@ -246,9 +248,9 @@ export function Picker({ label, options, value, onChange, placement = "below", p
           >
             {listed.map((group) =>
               filtering && split ? (
-                <div key={group.name ?? ""} role="group" aria-label={group.name ?? "Other"}>
+                <div key={group.name ?? ""} role="group" aria-label={group.name ?? words.other}>
                   <div className="wic-picker-group" aria-hidden="true">
-                    {group.name ?? "Other"}
+                    {group.name ?? words.other}
                   </div>
                   {group.options.map(optionRow)}
                 </div>
@@ -256,7 +258,7 @@ export function Picker({ label, options, value, onChange, placement = "below", p
                 group.options.map(optionRow)
               ),
             )}
-            {flat.length === 0 && <p className="wic-picker-empty">Nothing matches.</p>}
+            {flat.length === 0 && <p className="wic-picker-empty">{words.nothingMatches}</p>}
           </div>
         </div>
       </div>

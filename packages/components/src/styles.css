@@ -2,19 +2,30 @@
 
 /* Button and ButtonLink: a sheet cut with scissors. The cut lives on ::before so the focus outline and the
    misprint shadow, which a clip-path would cut off, stay outside the shape. */
-.wic-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-gothic); font-weight: 700; font-size: 17px; line-height: 22px; height: 46px; padding: 0 var(--space-6); border: 0; background: transparent; color: var(--paper); text-decoration: none; cursor: pointer; transition: transform var(--motion-quick) var(--ease-paste); }
+.wic-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-gothic); font-weight: 700; font-size: 17px; line-height: 22px; min-height: 46px; max-width: 100%; box-sizing: border-box; padding: var(--space-1) var(--space-6); overflow-wrap: anywhere; text-align: center; border: 0; background: transparent; color: var(--paper); text-decoration: none; cursor: pointer; transition: transform var(--motion-quick) var(--ease-paste); }
 .wic-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); clip-path: polygon(1% 6%, 52% 0, 99% 4%, 100% 92%, 47% 100%, 0 96%); }
 .wic-btn:hover { transform: translateY(-2px); filter: var(--shadow-misprint-filter); }
 /* Pressed: the sheet goes back flat against the wall, under the finger. */
 .wic-btn:active:not(:disabled) { transform: translateY(1px); filter: none; transition-duration: 40ms; }
 .wic-btn-primary { color: var(--on-red); }
 .wic-btn-primary::before { background: var(--red); }
-.wic-btn-quiet { color: var(--ink); padding: 0 var(--space-2); }
+.wic-btn-quiet { color: var(--ink); padding: var(--space-1) var(--space-2); }
 .wic-btn-quiet::before { display: none; }
 .wic-btn-quiet:hover { filter: none; }
 .wic-btn-quiet::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 6px; background: var(--ochre); z-index: -1; clip-path: polygon(0 30%, 60% 0, 100% 40%, 98% 100%, 30% 80%, 2% 100%); }
-.wic-btn:disabled { color: var(--ink-muted); cursor: not-allowed; transform: none; filter: none; text-decoration: line-through; }
-.wic-btn:disabled::before, .wic-btn:disabled::after { display: none; }
+/* Disabled: the sheet stays in its place, pale, so the button reads as waiting rather than removed. */
+.wic-btn:disabled { color: var(--ink-muted); cursor: not-allowed; transform: none; filter: none; }
+.wic-btn:disabled::before { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.wic-btn:disabled::after { display: none; }
+/* Busy: what was pressed is under way. The button, or any other part with the class wic-busy, keeps
+   its ink and shows a strip that runs along its foot. It shows after a moment, so that what ends at
+   once does not flash; with reduced motion the strip stands still, cut in two. */
+.wic-btn[aria-busy="true"], .wic-busy[aria-busy="true"] { cursor: progress; transform: none; filter: none; }
+.wic-busy[aria-busy="true"] { position: relative; }
+.wic-btn[aria-busy="true"]::after, .wic-busy[aria-busy="true"]::after { content: ""; display: block; position: absolute; z-index: auto; left: var(--space-2); right: var(--space-2); bottom: 5px; height: 4px; clip-path: none; background: linear-gradient(90deg, currentColor 50%, transparent 50%) 0 0 / 50% 100% repeat-x; animation: wic-late 150ms step-end, wic-run 900ms linear infinite; }
+.wic-btn-quiet[aria-busy="true"]::after { bottom: 2px; }
+@keyframes wic-late { from { visibility: hidden; } }
+@keyframes wic-run { to { background-position: 100% 0; } }
 
 /* Badge: a scrap of paper, pasted crooked */
 .wic-badge { display: inline-flex; align-items: center; gap: var(--space-1); font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; padding: 3px var(--space-2) 2px; background: var(--paper-raised); color: var(--ink);
@@ -96,20 +107,24 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-mark { display: block; width: auto; }
 
 /* Fields: a label in the gothic cue over a box ruled in line-strong, the only shape that takes radius-1 */
-.wic-field { display: grid; gap: var(--space-1); margin: 0 0 var(--space-4); }
-.wic-label { font-family: var(--font-gothic); font-weight: 700; font-size: 17px; line-height: 22px; }
+.wic-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); margin: 0 0 var(--space-4); }
+.wic-label { overflow-wrap: anywhere; font-family: var(--font-gothic); font-weight: 700; font-size: 17px; line-height: 22px; }
 .wic-input { width: 100%; min-height: 46px; padding: var(--space-2) var(--space-3); font-family: var(--font-serif); font-size: 18px; line-height: 28px; color: var(--ink); background: var(--paper-raised); border: 1px solid var(--line-strong); border-radius: var(--radius-1); box-sizing: border-box; }
 .wic-input::placeholder { color: var(--ink-muted); font-style: italic; }
 .wic-input[aria-invalid="true"] { border-color: var(--red-ink); border-width: 2px; }
 .wic-input:disabled { color: var(--ink-muted); cursor: not-allowed; }
 .wic-textarea { resize: vertical; }
 .wic-select { appearance: none; padding-right: var(--space-8); background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(-45deg, transparent 50%, var(--ink) 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
-.wic-field-hint { margin: 0; font-family: var(--font-serif); font-size: 17px; line-height: 24px; color: var(--ink); }
+.wic-field-hint { margin: 0; overflow-wrap: anywhere; font-family: var(--font-serif); font-size: 17px; line-height: 24px; color: var(--ink); }
 .wic-field-error { display: flex; gap: var(--space-1); margin: 0; font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; color: var(--red-ink); }
-.wic-check { grid-template-columns: max-content 1fr; column-gap: var(--space-2); align-items: start; }
+.wic-check { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-2); align-items: start; }
 .wic-check .wic-field-hint, .wic-check .wic-field-error { grid-column: 2; }
 .wic-check-box { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); }
-.wic-check-label { font-family: var(--font-serif); font-size: 18px; line-height: 22px; }
+/* Under the pointer, on the box or on its label, a box takes a thicker edge; pressed, a grey ground. */
+.wic-check-box:hover:not(:disabled), .wic-switch-track:hover:not(:disabled), .wic-check:has(.wic-check-label:hover) :is(.wic-check-box, .wic-switch-track):not(:disabled) { outline: 2px solid var(--ink); outline-offset: 0; }
+.wic-check-box:active:not(:disabled), .wic-switch-track:active:not(:disabled), .wic-check:has(.wic-check-label:active) :is(.wic-check-box, .wic-switch-track):not(:disabled) { background-color: color-mix(in srgb, var(--ink) 28%, var(--paper-raised)); }
+.wic-check-box.wic-focus:focus-visible, .wic-switch-track.wic-focus:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wic-check-label { overflow-wrap: anywhere; font-family: var(--font-serif); font-size: 18px; line-height: 22px; }
 /* Switch: a track cut square, its knob in ink; on, the track is ochre and the knob slides right. */
 .wic-switch { align-items: center; }
 .wic-switch .wic-check-label { font-family: var(--font-gothic); font-weight: 700; font-size: 17px; }
@@ -128,10 +143,10 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 @keyframes wic-turn { to { transform: rotate(360deg); } }
 
 /* MessageList and Message: the reader's words pasted on a raised scrap, the replies printed on the page */
-.wic-messages { display: flex; flex-direction: column; gap: var(--space-6); overflow-y: auto; padding: var(--space-6) var(--space-4); }
+.wic-messages { display: flex; flex-direction: column; gap: var(--space-6); overflow-y: auto; --messages-top: var(--space-6); padding: var(--messages-top) var(--space-4) var(--space-6); }
 .wic-messages:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
 .wic-message { position: relative; max-width: 72ch; }
-.wic-message-label { display: block; margin-bottom: var(--space-1); font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 24px; color: var(--ink-muted); }
+.wic-message-label { display: block; overflow-wrap: anywhere; margin-bottom: var(--space-1); font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 24px; color: var(--ink-muted); }
 .wic-message-body { font-family: var(--font-serif); font-size: 18px; line-height: 30px; overflow-wrap: anywhere; }
 .wic-message-body > :first-child { margin-top: 0; }
 .wic-message-body > :last-child { margin-bottom: 0; }
@@ -139,12 +154,13 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-message-assistant { align-self: flex-start; padding-left: var(--space-4); border-left: 3px solid var(--ink); }
 .wic-message-failed { border-left-color: var(--red-ink); }
 .wic-message-body > :has(+ .wic-message-cursor) { display: inline; }
+.wic-thought, .wic-thought * { color: var(--ink-muted); }
 .wic-message-cursor { display: inline-block; width: 10px; height: 20px; margin-left: 2px; vertical-align: -3px; background: var(--red); animation: wic-blink 1s steps(2) infinite; }
 @keyframes wic-blink { 50% { opacity: 0; } }
 .wic-message-end { display: inline-flex; gap: var(--space-1); margin: var(--space-2) 0 0; font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; color: var(--ink-muted); }
 .wic-message-failed .wic-message-end { color: var(--red-ink); }
 .wic-message-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
-.wic-message-actions .wic-btn { height: 32px; font-size: 15px; }
+.wic-message-actions .wic-btn { min-height: 32px; font-size: 15px; }
 /* Details: typed small at the end of the actions, shown when the message has the pointer or the focus. Screen readers read them always. */
 .wic-message:focus { outline: none; }
 .wic-message-details { margin-left: auto; font-family: var(--font-typewriter); font-size: 14px; line-height: 20px; color: var(--ink-muted); opacity: 0; transition: opacity var(--motion-paste) var(--ease-lift); }
@@ -195,10 +211,57 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-tool[open]::details-content { block-size: auto; }
 .wic-tool-body pre { margin: 0 0 var(--space-2); white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* Turn: a figure in its own column beside what its speaker did and said, with no name written */
+.wic-turn-figured { display: grid; grid-template-columns: var(--turn-figure, 78px) minmax(0, 1fr); column-gap: 14px; }
+.wic-turn-figure > svg { display: block; width: 100%; height: auto; }
+.wic-turn-body { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.wic-turn-figured .wic-message-assistant { padding-left: 0; border-left: 0; }
+
+/* Words for a screen reader alone. */
+.wic-unseen { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Work: one line that opens onto its steps, hung on a rule */
+.wic-work { max-width: 72ch; min-width: 0; }
+.wic-work-head { position: relative; display: flex; align-items: center; gap: var(--space-3); }
+/* Over a long work, its line stays in sight while its steps scroll under it. */
+.wic-work-head-open { position: sticky; top: calc(-1 * var(--messages-top, 0px)); z-index: 1; background: var(--paper); }
+.wic-work-line { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) 0; border: 0; background: transparent; color: var(--ink); text-align: left; }
+button.wic-work-line { cursor: pointer; }
+.wic-work-words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); min-width: 0; }
+div.wic-work-line.wic-work-words { align-items: center; }
+.wic-work-title, .wic-work-alert { font-family: var(--font-gothic); font-weight: 700; font-size: 17px; line-height: 24px; }
+.wic-work-summary { font-family: var(--font-serif); font-size: 17px; line-height: 24px; color: var(--ink-muted); }
+.wic-work-alert { font-size: 15px; color: var(--red-ink); }
+.wic-caret { flex-shrink: 0; width: 20px; height: 20px; background: currentColor; clip-path: polygon(30% 14%, 74% 48%, 31% 86%); transition: transform var(--motion-quick) var(--ease-paste); }
+[aria-expanded="true"] > .wic-caret { transform: rotate(90deg); }
+.wic-work-fold { display: grid; grid-template-rows: 1fr; }
+.wic-work-folding { grid-template-rows: 0fr; transition: grid-template-rows var(--motion-paste) var(--ease-slide); }
+.wic-work-folding > .wic-work-steps { min-height: 0; overflow: clip; }
+.wic-work-steps { list-style: none; min-width: 0; margin: 0 0 0 9px; padding: 0 0 0 18px; border-left: 2px solid var(--line); }
+.wic-work-steps > li + li { border-top: 1px solid var(--line); }
+.wic-work-steps > .wic-step-text + li, .wic-work-steps > li + .wic-step-text { border-top-color: transparent; }
+.wic-step-line { scroll-margin-top: 60px; width: 100%; min-height: 44px; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) 0; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.wic-step-failed .wic-step-line { color: var(--red-ink); }
+.wic-step-icon { display: flex; flex-shrink: 0; }
+.wic-step-words { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); }
+.wic-step-title { min-width: 0; overflow-wrap: anywhere; font-family: var(--font-gothic); font-weight: 700; font-size: 16px; line-height: 24px; }
+.wic-step-note { flex: 1 1 10ch; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-serif); font-size: 17px; line-height: 24px; color: var(--ink-muted); }
+.wic-step-body { padding: 0 0 var(--space-3) 32px; animation: wic-unfold var(--motion-paste) var(--ease-slide); }
+.wic-step-body[hidden] { display: none; }
+@keyframes wic-unfold { from { opacity: 0; transform: translateY(-4px); } }
+.wic-step-text { padding: var(--space-2) 0; }
+
+/* Exchange: what went out and what came back, typed on a raised scrap */
+.wic-exchange { display: grid; gap: var(--space-4); padding: var(--space-4); background: var(--paper-raised); }
+.wic-exchange-side { min-width: 0; }
+.wic-exchange-name { display: block; margin-bottom: var(--space-1); font-family: var(--font-gothic); font-weight: 700; font-size: 14px; line-height: 20px; }
+.wic-exchange-content { font-family: var(--font-typewriter); font-size: 15px; line-height: 23px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 /* Question: a sheet handed to the reader, its label on a strip of ochre tape */
 .wic-question { position: relative; max-width: 72ch; background: var(--paper-raised); padding: var(--space-6) var(--space-6) var(--space-4); clip-path: polygon(0 1%, 100% 0, 99.5% 99%, 0.5% 100%); }
-.wic-question-label { display: inline-block; font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 22px; background: var(--ochre); color: var(--on-ochre); padding: 1px var(--space-3); margin: 0 0 var(--space-3) calc(-1 * var(--space-6)); clip-path: polygon(0 0, 100% 10%, 97% 100%, 0 90%); }
-.wic-question-text { margin: 0 0 var(--space-4); font-family: var(--font-serif); font-size: 21px; line-height: 32px; }
+/* The cut of the tape is in pixels, so that a long name on three lines loses none of its letters. */
+.wic-question-label { display: inline-block; box-sizing: border-box; max-width: calc(100% + var(--space-6)); overflow-wrap: anywhere; font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 22px; background: var(--ochre); color: var(--on-ochre); padding: 1px var(--space-3); margin: 0 0 var(--space-3) calc(-1 * var(--space-6)); clip-path: polygon(0 0, 100% 2px, calc(100% - 8px) 100%, 0 calc(100% - 2px)); }
+.wic-question-text { overflow-wrap: anywhere; margin: 0 0 var(--space-4); font-family: var(--font-serif); font-size: 21px; line-height: 32px; }
 .wic-question-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 /* Skeleton: grey rules where text is about to be printed */
@@ -238,7 +301,8 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 .wic-dialog-sheet { position: relative; display: flex; flex-direction: column; max-height: calc(100dvh - 2 * var(--space-12)); background: var(--paper-raised); padding-top: 8px; clip-path: polygon(0 0.6%, 100% 0, 99.6% 99.4%, 0.4% 100%); }
 .wic-dialog-sheet::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 8px; background: var(--ink); clip-path: polygon(0 0, 100% 30%, 100% 100%, 0 70%); }
 .wic-dialog-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6) var(--space-2); }
-.wic-dialog-title { margin: 0 auto 0 0; font-family: var(--font-gothic); font-weight: 800; font-size: 24px; line-height: 30px; }
+.wic-dialog-title { min-width: 0; overflow-wrap: anywhere; margin: 0 auto 0 0; font-family: var(--font-gothic); font-weight: 800; font-size: 24px; line-height: 30px; }
+.wic-dialog-head > .wic-btn { flex: none; white-space: nowrap; }
 .wic-dialog-body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-2) var(--space-6) var(--space-6); }
 /* Side: the sheet the height of the page slides in from the left edge, without overshoot. */
 .wic-dialog-side { width: min(340px, 88vw); height: 100dvh; margin: 0; inset: 0 auto 0 0; transform: translateX(-100%); }
@@ -292,6 +356,8 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 /* IconButton and IconLink: an icon alone, 44px square at least, with its words in a Tip. */
 .wic-ib { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-width: 44px; height: 44px; padding: 0 var(--space-2); box-sizing: border-box; border: 0; background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; flex-shrink: 0; transition: transform var(--motion-quick) var(--ease-paste); }
 .wic-ib:hover { transform: translateY(-1px); }
+.wic-ib:active { transform: translateY(1px); transition-duration: 40ms; }
+.wic-ib:not(.wic-ib-on, :disabled, [aria-disabled="true"]):active { background: color-mix(in srgb, currentColor 14%, transparent); }
 .wic-ib:disabled, .wic-ib[aria-disabled="true"] { color: var(--ink-muted); opacity: .4; cursor: not-allowed; transform: none; }
 .wic-ib-on { background: var(--ink); color: var(--paper); }
 .wic-ib-word, .wic-ib-count { font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; color: inherit; }
@@ -311,15 +377,17 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
 
 /* Popover: a small sheet pasted beside its button, placed on the screen so nothing around it clips it. */
 .wic-pop-anchor { position: relative; display: inline-flex; align-items: center; }
-.wic-pop { position: fixed; top: 0; left: 0; z-index: 50; min-width: 220px; max-width: min(360px, calc(100vw - 24px)); padding: var(--space-3); box-sizing: border-box; background: var(--paper-raised); border: 2px solid var(--ink); animation: wic-paste var(--motion-paste) var(--ease-paste) both; }
+.wic-pop { position: fixed; inset: 0 auto auto 0; z-index: 50; margin: 0; width: max-content; color: var(--ink); min-width: 220px; max-width: min(360px, calc(100vw - 24px)); padding: var(--space-3); box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: var(--paper-raised); border: 2px solid var(--ink); animation: wic-paste var(--motion-paste) var(--ease-paste) both; }
 
 /* Menu: rows of words, 44px high; what destroys stands last, after a rule, in red-ink. */
 .wic-menu { display: flex; flex-direction: column; gap: var(--space-2); }
-.wic-menu-item { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-2); border: 0; background: transparent; text-align: left; cursor: pointer; font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; color: var(--ink); }
-.wic-menu-item > * { font: inherit; color: inherit; }
+.wic-menu-item { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); flex: none; min-height: 44px; padding: var(--space-1) var(--space-2); box-sizing: border-box; border: 0; background: transparent; overflow-wrap: anywhere; text-align: left; cursor: pointer; font-family: var(--font-gothic); font-weight: 700; font-size: 15px; line-height: 20px; color: var(--ink); }
+.wic-menu-item > * { min-width: 0; font: inherit; color: inherit; overflow-wrap: inherit; }
+.wic-menu-item > svg { flex: none; }
 .wic-menu-item:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.wic-menu-item[aria-pressed="true"] { background: var(--ochre); color: var(--on-ochre); }
-.wic-menu-item:disabled { color: var(--ink-muted); cursor: not-allowed; text-decoration: line-through; }
+.wic-menu-item:not([aria-pressed="true"], [aria-current="true"], :disabled, [aria-busy="true"]):active { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.wic-menu-item:is([aria-pressed="true"], [aria-current="true"]) { background: var(--ochre); color: var(--on-ochre); }
+.wic-menu-item:disabled { color: var(--ink-muted); cursor: not-allowed; }
 .wic-menu-rule { height: 2px; margin: var(--space-1) 0; background: var(--line-strong); }
 .wic-menu-danger { color: var(--red-ink); }
 
@@ -341,6 +409,9 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
   .wic-stat-value { font-size: 56px; line-height: 60px; }
 }
 @media (max-width: 560px) {
+  .wic-turn-figured { --turn-figure: 48px; column-gap: var(--space-2); }
+  .wic-work-steps { margin-left: 4px; padding-left: var(--space-3); }
+  .wic-step-body { padding-left: 0; }
   .wic-bar-2, .wic-bar-3 { display: none; }
   h2.wic-heading { font-size: 28px; line-height: 34px; }
   .wic-page-title-text { font-size: min(56px, calc(100cqi / var(--wic-word, 0.5))); }
@@ -349,7 +420,8 @@ h3.wic-heading { font-size: 24px; line-height: 30px; letter-spacing: 0; }
   .wic-stat-value { font-size: 36px; line-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wic-btn, .wic-ib, .wic-source, .wic-dialog, .wic-dialog::backdrop, .wic-picker-panel, .wic-switch-track, .wic-switch-track::before, .wic-message-details, .wic-tool::details-content { transition: none; }
-  .wic-btn:hover, .wic-btn:active:not(:disabled), .wic-ib:hover, .wic-source:hover { transform: none; }
-  .wic-pop, .wic-message-cursor, .wic-skeleton-line, .wic-status-running > span[aria-hidden], .wic-enter, .wic-poster, .wic-picker-tab::before, .wic-conversation-current .wic-conversation-link::before { animation: none; }
+  .wic-btn, .wic-ib, .wic-source, .wic-dialog, .wic-dialog::backdrop, .wic-picker-panel, .wic-switch-track, .wic-switch-track::before, .wic-message-details, .wic-tool::details-content, .wic-caret, .wic-work-folding { transition: none; }
+  .wic-btn:hover, .wic-btn:active:not(:disabled), .wic-ib:hover, .wic-ib:active, .wic-source:hover { transform: none; }
+  .wic-btn[aria-busy="true"]::after, .wic-busy[aria-busy="true"]::after { animation: wic-late 150ms step-end; }
+  .wic-pop, .wic-message-cursor, .wic-skeleton-line, .wic-status-running > span[aria-hidden], .wic-enter, .wic-step-body, .wic-poster, .wic-picker-tab::before, .wic-conversation-current .wic-conversation-link::before { animation: none; }
 }

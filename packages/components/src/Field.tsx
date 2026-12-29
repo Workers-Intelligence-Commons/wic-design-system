@@ -15,7 +15,11 @@ export interface FieldProps {
 
 export type TextInputProps = FieldProps & Omit<ComponentProps<"input">, "type"> & { type?: "text" | "password" | "email" | "url" | "number" | "search" };
 export type TextAreaProps = FieldProps & ComponentProps<"textarea">;
-export type SelectProps = FieldProps & ComponentProps<"select">;
+export type SelectProps = FieldProps &
+  ComponentProps<"select"> & {
+    /** The choices, as an app that writes no page element itself gives them; or `<option>` children. */
+    options?: readonly { readonly value: string; readonly label: string }[];
+  };
 export type CheckboxProps = FieldProps & Omit<ComponentProps<"input">, "type">;
 
 function useField({ hint, error }: Omit<FieldProps, "label">, given?: string) {
@@ -71,15 +75,22 @@ export function TextArea({ label, hint, error, className, rows = 3, ...rest }: T
   );
 }
 
-/** A native select with its label. It takes native `<option>` children. */
-export function Select({ label, hint, error, className, ...rest }: SelectProps) {
+/** A native select with its label. It takes `options`, or native `<option>` children. */
+export function Select({ label, hint, error, className, options, children, ...rest }: SelectProps) {
   const { id, control } = useField({ hint, error }, rest.id);
   return (
     <div className={cx("wic-field", className)}>
       <label htmlFor={id} className="wic-label">
         {label}
       </label>
-      <select {...rest} {...control} className="wic-input wic-select wic-focus" />
+      <select {...rest} {...control} className="wic-input wic-select wic-focus">
+        {options?.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+        {children}
+      </select>
       <Notes id={id} hint={hint} error={error} />
     </div>
   );

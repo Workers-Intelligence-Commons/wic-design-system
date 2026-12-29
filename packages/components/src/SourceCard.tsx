@@ -1,4 +1,5 @@
 import { Badge } from "./Badge.tsx";
+import { useComponentWords } from "./words.ts";
 
 /** Each fact that is not given is left out. */
 export interface SourceCardProps {
@@ -15,13 +16,14 @@ export interface SourceCardProps {
 
 /** One record of the provenance ledger: a source's name, its status and its known facts. */
 export function SourceCard({ name, status = "pending", license, credit, revision, checksum, decidedBy }: SourceCardProps) {
+  const words = useComponentWords();
   const rows = (
     [
-      ["license", license],
-      ["credit", credit],
-      ["revision", revision],
-      ["checksum", checksum],
-      ["decision", decidedBy],
+      [words.license, license],
+      [words.credit, credit],
+      [words.revision, revision],
+      [words.checksum, checksum],
+      [words.decision, decidedBy],
     ] as const
   ).filter(([, value]) => value);
   return (
@@ -31,7 +33,7 @@ export function SourceCard({ name, status = "pending", license, credit, revision
         <Badge status={status} />
       </header>
       <dl>
-        {rows.map(([label, value]) => [<dt key={`${label}-t`}>{label}</dt>, <dd key={`${label}-d`}>{value}</dd>])}
+        {rows.map(([label, value], i) => [<dt key={`${i}-t`}>{label}</dt>, <dd key={`${i}-d`}>{value}</dd>])}
       </dl>
     </article>
   );

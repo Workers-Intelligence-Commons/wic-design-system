@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useComponentWords } from "./words.ts";
 
 export type BadgeStatus = "admitted" | "refused" | "pending" | "license" | "neutral";
 
@@ -13,15 +14,17 @@ export interface BadgeProps {
 }
 
 const GLYPH: Partial<Record<BadgeStatus, string>> = { admitted: "■", refused: "✕", pending: "○" };
-const WORD: Partial<Record<BadgeStatus, string>> = { admitted: "admitted", refused: "refused", pending: "pending" };
+const WORD: Partial<Record<BadgeStatus, "admitted" | "refused" | "pending">> = { admitted: "admitted", refused: "refused", pending: "pending" };
 
 /** The status of a source in one word with its glyph, or a license name. */
 export function Badge({ status = "neutral", children }: BadgeProps) {
+  const words = useComponentWords();
   const glyph = GLYPH[status];
+  const word = WORD[status];
   return (
     <span className={`wic-badge wic-badge-${status}`}>
       {glyph && <span aria-hidden="true">{glyph}</span>}
-      {children ?? WORD[status]}
+      {children ?? (word && words[word])}
     </span>
   );
 }

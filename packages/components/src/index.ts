@@ -26,6 +26,8 @@ export { type Stat, Stats, type StatsProps } from "./Stats.tsx";
 export { Status, type StatusKind, type StatusProps } from "./Status.tsx";
 export { hushAfterKey, hushTips, Tip, type TipProps, type TipSide, TIPS_HUSHED } from "./Tip.tsx";
 export { ToolCall, type ToolCallProps, type ToolCallState } from "./ToolCall.tsx";
+export { Exchange, type ExchangeProps, Step, type StepProps, StepText, type StepTextProps, Thought, type ThoughtProps, Turn, type TurnProps, Work, type WorkProps } from "./Work.tsx";
 export { Poster, type PosterProps } from "./Poster.tsx";
 export type { AtLeast24, Calm, InLowercase, ItemsBetween, WordCount, WordsBetween } from "./rules.ts";
 export { cutWidth, widestWord } from "./longest.ts";
+export { type ComponentWords, ComponentWordsContext } from "./words.ts";
